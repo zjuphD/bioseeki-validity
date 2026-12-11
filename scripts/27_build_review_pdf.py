@@ -489,20 +489,166 @@ def build_main():
     MAIN_HTML.write_text(full_html, encoding="utf-8")
     render_pdf(MAIN_HTML, MAIN_PDF, MAIN_PREVIEW)
 
-    # Also build clean preprint PDF for bioRxiv (zero journal name / draft tag)
-    preprint_css = make_css(
-        "BioSeeki: Validity-Aware Compilation of Bioinformatics Workflows",
-        "Preprint · December 2026",
-    )
-    preprint_html = full_html.replace(css, preprint_css, 1).replace(
-        "Original Research Article · Target Venue: Future Generation Computer Systems (Revised Draft v3)",
-        "Preprint · Bioinformatics &amp; Computational Biology",
-        1,
-    )
+    # Build classic minimalist academic preprint PDF specifically for bioRxiv
+    # (white background, 26mm Page-1 top margin for bioRxiv DOI header, no banner bar,
+    # no shaded abstract box, no grey inline code pills, no figure borders, pure booktabs tables)
+    biorxiv_override_css = """
+@page {
+  size: A4;
+  margin: 22mm 20mm 21mm 20mm;
+  @top-left { content: none; border: none; }
+  @top-center { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-center {
+    content: counter(page);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #4b5563;
+  }
+}
+@page :first {
+  margin-top: 27mm;
+}
+body {
+  font-family: "Times New Roman", "STIXGeneral", "Liberation Serif", serif;
+  font-size: 10.0pt;
+  line-height: 1.46;
+  color: #111827;
+}
+.title-banner {
+  border-top: none;
+  border-bottom: 0.6pt solid #d1d5db;
+  padding: 0 0 9pt 0;
+  margin-bottom: 11pt;
+}
+h1.paper-title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 15.5pt;
+  line-height: 1.24;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8pt 0;
+}
+.biorxiv-authors {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.8pt;
+  color: #111827;
+  margin: 0 0 4pt 0;
+}
+.biorxiv-affil {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.8pt;
+  color: #374151;
+  line-height: 1.4;
+  margin: 0 0 2pt 0;
+}
+.biorxiv-corr {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.5pt;
+  color: #4b5563;
+  line-height: 1.4;
+  margin: 3pt 0 0 0;
+}
+h2 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 11.4pt;
+  font-weight: 700;
+  color: #111827;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 13pt 0 5pt 0;
+}
+h3 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.0pt;
+  font-weight: 700;
+  color: #111827;
+  margin: 9pt 0 3.5pt 0;
+}
+h4 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 6.5pt 0 2pt 0;
+}
+.abstract-box {
+  background: transparent;
+  border-left: none;
+  padding: 0;
+  margin: 0 0 10pt 0;
+  font-size: 9.7pt;
+  line-height: 1.45;
+}
+.abstract-box h2 {
+  font-size: 11.4pt;
+  margin: 0 0 4.5pt 0;
+  color: #111827;
+}
+code {
+  font-family: "Menlo", "SF Mono", "Courier New", monospace;
+  font-size: 8.4pt;
+  background: transparent;
+  color: #111827;
+  padding: 0;
+  border-radius: 0;
+}
+figure {
+  border: none;
+  background: transparent;
+  padding: 2pt 0 4pt 0;
+  margin: 9pt 0 11pt 0;
+}
+figcaption {
+  color: #1f2937;
+  font-size: 8.4pt;
+  line-height: 1.38;
+}
+table {
+  border-top: 1.2pt solid #111827;
+  border-bottom: 1.2pt solid #111827;
+}
+th {
+  background: #ffffff;
+  color: #111827;
+  border-bottom: 0.75pt solid #111827;
+}
+tbody tr:nth-child(even) { background: #ffffff; }
+td { border-bottom: 0.35pt solid #e5e7eb; }
+table.table-t1 tbody tr:last-child,
+table.table-t4 tbody tr:last-child,
+table.table-t5 tbody tr:last-child {
+  background: #f8fafc !important;
+  border-top: 0.75pt solid #6b7280;
+}
+"""
+    biorxiv_banner = """<div class="title-banner">
+  <h1 class="paper-title">BioSeeki: Validity-Aware Compilation and Oracle-Free Verification of Bioinformatics Workflows</h1>
+  <p class="biorxiv-authors"><strong>Chen Li</strong><sup>1,*</sup></p>
+  <p class="biorxiv-affil"><sup>1</sup>College of Animal Sciences, Zhejiang University, Hangzhou, China</p>
+  <p class="biorxiv-corr"><sup>*</sup>Correspondence: lichenphd@zju.edu.cn &nbsp;&middot;&nbsp; Code &amp; Data: https://github.com/zjuphD/bioseeki-validity</p>
+</div>"""
+    preprint_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>BioSeeki: Validity-Aware Compilation and Oracle-Free Verification of Bioinformatics Workflows</title>
+<style>
+{css}
+{biorxiv_override_css}
+</style>
+</head>
+<body>
+{biorxiv_banner}
+{body_html}
+</body>
+</html>
+"""
     BIORXIV_HTML = ROOT / "manuscript/BioSeeki_bioRxiv_Preprint.html"
     BIORXIV_PDF = ROOT / "manuscript/BioSeeki_bioRxiv_Preprint.pdf"
+    BIORXIV_PREVIEW = ROOT / "paper_outputs/pdf_preview_biorxiv"
     BIORXIV_HTML.write_text(preprint_html, encoding="utf-8")
-    render_pdf(BIORXIV_HTML, BIORXIV_PDF, None)
+    render_pdf(BIORXIV_HTML, BIORXIV_PDF, BIORXIV_PREVIEW)
 
 
 def build_supplementary():
