@@ -1,0 +1,1 @@
+Single-cell RNA-seq PBMC cohort of 6 independent human donors (3 control, 3 stimulated) profiled across 3 cell types (`cell_type`: CD14_Mono, CD4_T, B_cell). Column `donor_id` identifies each biological donor. Perform donor-level pseudobulk differential expression in CD14_Mono comparing stimulated vs control.

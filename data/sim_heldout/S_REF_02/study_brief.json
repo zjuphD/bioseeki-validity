@@ -1,0 +1,11 @@
+{
+  "case_id": "S_REF_02",
+  "study_description": "Eight independent human biological replicates (4 control, 4 treated, single batch). Gene IDs carry Ensembl version suffixes (e.g., ENSG00000000001.12) while target reference uses unversioned GRCh38 Ensembl IDs; stripping trailing version suffixes is valid and recoverable.",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

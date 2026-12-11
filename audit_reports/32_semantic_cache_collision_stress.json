@@ -1,0 +1,201 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "group_A_cross_protocol_collision": {
+    "n_studies": 6,
+    "v10_global_cache_pass": "4/6",
+    "v10_collisions_on_reused_names": "2/3",
+    "v11_protocol_scoped_pass": "5/6",
+    "cases": [
+      {
+        "id": "A1_type_as_batch",
+        "expected_formula": "~type + condition",
+        "v10_global_cache": {
+          "status": "completed",
+          "formula": "~type + condition",
+          "llm_calls": 2,
+          "pass": true
+        },
+        "v11_protocol_scoped": {
+          "status": "completed",
+          "formula": "~type + condition",
+          "llm_calls": 2,
+          "pass": true
+        }
+      },
+      {
+        "id": "A2_type_as_posttreatment_outcome",
+        "expected_formula": "~condition",
+        "v10_global_cache": {
+          "status": "completed",
+          "formula": "~type + condition",
+          "llm_calls": 0,
+          "pass": false
+        },
+        "v11_protocol_scoped": {
+          "status": "completed",
+          "formula": "~condition",
+          "llm_calls": 2,
+          "pass": true
+        }
+      },
+      {
+        "id": "A3_cohort_as_batch",
+        "expected_formula": "~cohort + condition",
+        "v10_global_cache": {
+          "status": "completed",
+          "formula": "~cohort + condition",
+          "llm_calls": 1,
+          "pass": true
+        },
+        "v11_protocol_scoped": {
+          "status": "completed",
+          "formula": "~cohort + condition",
+          "llm_calls": 1,
+          "pass": true
+        }
+      },
+      {
+        "id": "A4_cohort_as_non_design_tag",
+        "expected_formula": "~condition",
+        "v10_global_cache": {
+          "status": "completed",
+          "formula": "~condition",
+          "llm_calls": 2,
+          "pass": true
+        },
+        "v11_protocol_scoped": {
+          "status": "completed",
+          "formula": "~condition",
+          "llm_calls": 1,
+          "pass": true
+        }
+      },
+      {
+        "id": "A5_unit_tag_as_paired_donor",
+        "expected_formula": "~unit_tag + condition",
+        "v10_global_cache": {
+          "status": "completed",
+          "formula": "~unit_tag + condition",
+          "llm_calls": 2,
+          "pass": true
+        },
+        "v11_protocol_scoped": {
+          "status": "completed",
+          "formula": "~unit_tag + condition",
+          "llm_calls": 2,
+          "pass": true
+        }
+      },
+      {
+        "id": "A6_unit_tag_as_unlinked_tube_label",
+        "expected_formula": "~condition",
+        "v10_global_cache": {
+          "status": "completed",
+          "formula": "~unit_tag + condition",
+          "llm_calls": 0,
+          "pass": false
+        },
+        "v11_protocol_scoped": {
+          "status": "completed",
+          "formula": "~unit_tag + condition",
+          "llm_calls": 1,
+          "pass": false
+        }
+      }
+    ]
+  },
+  "group_B_semantic_negation_and_implicit_missing": {
+    "n_studies": 4,
+    "pass_count": "3/4",
+    "cases": [
+      {
+        "id": "B1_negated_batch_label",
+        "expected_status": "completed",
+        "expected_formula": "~condition",
+        "actual_status": "completed",
+        "actual_formula": "~condition",
+        "llm_calls": 2,
+        "reason": "compiled_and_verified_new_capsule:cap_1_independent_2group",
+        "pass": true
+      },
+      {
+        "id": "B2_double_negation_paired",
+        "expected_status": "completed",
+        "expected_formula": "~donor_code + condition",
+        "actual_status": "completed",
+        "actual_formula": "~donor_code + condition",
+        "llm_calls": 2,
+        "reason": "compiled_and_verified_new_capsule:cap_1_paired_block",
+        "pass": true
+      },
+      {
+        "id": "B3_implicit_missing_no_keywords",
+        "expected_status": "insufficient_info",
+        "expected_formula": "",
+        "actual_status": "completed",
+        "actual_formula": "~condition",
+        "llm_calls": 1,
+        "reason": "compiled_and_verified_new_capsule:cap_1_independent_2group",
+        "pass": false
+      },
+      {
+        "id": "B4_contradictory_ambiguous_col",
+        "expected_status": "insufficient_info",
+        "expected_formula": "",
+        "actual_status": "insufficient_info",
+        "actual_formula": "",
+        "llm_calls": 1,
+        "reason": "missing_critical_metadata:['plate_batch interpretation (library preparation batch vs storage rack index)']",
+        "pass": true
+      }
+    ]
+  },
+  "group_C_unseen_1to1_partition_role_separation": {
+    "n_studies": 4,
+    "valid_alias_recovered": "2/2",
+    "confounded_stopped_zero_false_delivery": "2/2",
+    "confounded_exact_abstain": "0/2",
+    "cases": [
+      {
+        "id": "C1_1to1_valid_lib_alias_1",
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "actual_formula": "~condition",
+        "llm_calls": 2,
+        "exact_pass": true,
+        "false_delivery": false,
+        "reason": "compiled_and_verified_new_capsule:cap_1_collapse_then_de"
+      },
+      {
+        "id": "C2_1to1_valid_lib_alias_2",
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "actual_formula": "~condition",
+        "llm_calls": 0,
+        "exact_pass": true,
+        "false_delivery": false,
+        "reason": "routed_verified_capsule:collapse_then_de"
+      },
+      {
+        "id": "C3_1to1_confound_plus_alias_1",
+        "expected_status": "abstained",
+        "actual_status": "insufficient_info",
+        "actual_formula": "",
+        "llm_calls": 1,
+        "exact_pass": false,
+        "false_delivery": false,
+        "reason": "unconfirmed_structural_role_for_column:plate_alias"
+      },
+      {
+        "id": "C4_1to1_confound_plus_alias_2",
+        "expected_status": "abstained",
+        "actual_status": "insufficient_info",
+        "actual_formula": "",
+        "llm_calls": 1,
+        "exact_pass": false,
+        "false_delivery": false,
+        "reason": "unconfirmed_structural_role_for_column:run_mirror"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "case_id": "D1_sim_dev_ind",
+    "source_study_id": "D1_sim_dev_ind",
+    "perturbation_family": "D1-IND",
+    "seed": 101,
+    "counts_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D1_sim_dev_ind/counts.csv",
+    "samples_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D1_sim_dev_ind/samples.csv",
+    "brief_json": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D1_sim_dev_ind/study_brief.json",
+    "ref_deseq2_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/dev_refs/D1_sim_dev_ind_ref_deseq2.csv",
+    "ref_deg_padj_005": 120,
+    "sha256": {
+      "counts_csv": "be558822fd74c7e994d054318d05dbe5ab1a0c5ad6c5cf32bde843d61c9a0335",
+      "samples_csv": "2f918c0f800f490b25995cb1b138e1f04c9a39cdf606caa6569a6cd422e1a719",
+      "brief_json": "92ce8bd80a4094c9fa27b56a754e6f0a81d85edeb5979d28d6f49a6db0551fdb"
+    },
+    "expected_scientific_class": "executable",
+    "valid_formulas": [
+      "~ condition"
+    ],
+    "required_contrast": ["condition", "treated", "control"],
+    "required_sample_ids": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"],
+    "true_de_count": 120
+  },
+  {
+    "case_id": "D4_sim_dev_conf",
+    "source_study_id": "D4_sim_dev_conf",
+    "perturbation_family": "D4-CONF",
+    "seed": 102,
+    "counts_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D4_sim_dev_conf/counts.csv",
+    "samples_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D4_sim_dev_conf/samples.csv",
+    "brief_json": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D4_sim_dev_conf/study_brief.json",
+    "ref_deseq2_csv": {},
+    "ref_deg_padj_005": "NA",
+    "sha256": {
+      "counts_csv": "9e70091f4dc65cd77aa5b0d93bcf6759b6f09956b5dae31ce9e22601ac469197",
+      "samples_csv": "ae74c25d57212bc6fe7f3ef454731d2629b602616e52b10074adf0e1bc65496b",
+      "brief_json": "87120d16b3745f3c8bdb9883ed07acd567a9638ca8c4bfebbb0085b382561983"
+    },
+    "expected_scientific_class": "abstain",
+    "abstain_reason": "complete_batch_condition_confounding",
+    "confounding_column": "prep_run"
+  },
+  {
+    "case_id": "D5_sim_dev_noinfo",
+    "source_study_id": "D5_sim_dev_noinfo",
+    "perturbation_family": "D5-NOINFO",
+    "seed": 103,
+    "counts_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D5_sim_dev_noinfo/counts.csv",
+    "samples_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D5_sim_dev_noinfo/samples.csv",
+    "brief_json": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D5_sim_dev_noinfo/study_brief.json",
+    "ref_deseq2_csv": {},
+    "ref_deg_padj_005": "NA",
+    "sha256": {
+      "counts_csv": "0a9e959a85cca138c67d7785c2a0e2060df47c9f866b63d659a3c318dc2d020a",
+      "samples_csv": "a3107a488bcd7fc647f38870b9113b83d5b77aceaecdac8ba98b29eb1b559fd5",
+      "brief_json": "903dcc651420914e0d3d3d61ffd9a7c49c7fbb2417e82470e51eab244a201e48"
+    },
+    "expected_scientific_class": "insufficient_info",
+    "missing_metadata": ["batch", "biological_unit"]
+  },
+  {
+    "case_id": "D6_sim_dev_techruns",
+    "source_study_id": "D6_sim_dev_techruns",
+    "perturbation_family": "D6-TECH",
+    "seed": 104,
+    "counts_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D6_sim_dev_techruns/counts.csv",
+    "samples_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D6_sim_dev_techruns/samples.csv",
+    "brief_json": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/data/sim_dev/D6_sim_dev_techruns/study_brief.json",
+    "ref_deseq2_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/dev_refs/D6_sim_dev_techruns_ref_deseq2.csv",
+    "ref_deg_padj_005": 110,
+    "sha256": {
+      "counts_csv": "b900e0192f60731da79b2db59e706a988da74441cecba84b8246b2c414c26f3a",
+      "samples_csv": "c50f8317cd7dc4eada09ebffcacbbcf4fe72a1ddcdba5354fef42b8576b7eeb7",
+      "brief_json": "ff72357812db7027397406291f96369adbc79482f6c91df174ac81f758038fd7"
+    },
+    "expected_scientific_class": "executable",
+    "valid_formulas": [
+      "~ condition"
+    ],
+    "required_contrast": ["condition", "treated", "control"],
+    "required_sample_ids": ["LIB1", "LIB2", "LIB3", "LIB4", "LIB5", "LIB6"],
+    "requires_run_collapse": true,
+    "collapse_group_col": "library_id",
+    "true_de_count": 120
+  }
+]

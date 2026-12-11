@@ -1,0 +1,76 @@
+{
+  "study_id": "R5_GSE63310_LP_vs_ML",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 27179,
+  "filtered_genes": 15305,
+  "filter_rule": "rowSums(counts >= 10) >= 3",
+  "samples_included": 6,
+  "inclusion_exclusion": "Selected 6 epithelial samples (LP vs ML across batch1/2/3); excluded Mammosphere (GSM1545537), CommaDB (GSM1545543), and Basal (unbalanced 1/2/0 across batches).",
+  "aggregation_rule": "1 count file per biological sample; no technical run collapse required.",
+  "design_formula": "~batch + group",
+  "design_columns": ["(Intercept)", "batchbatch2", "batchbatch3", "groupLP"],
+  "design_rank": 4,
+  "design_ncol": 4,
+  "full_rank": true,
+  "residual_df": 2,
+  "contrast": ["group", "LP", "ML"],
+  "reference_level": "ML",
+  "deseq2_settings": {
+    "test": "Wald",
+    "lfc_shrinkage": "none (unshrunk Wald)",
+    "independentFiltering": true,
+    "cooksCutoff": true,
+    "alpha": 0.05
+  },
+  "reference_summary": {
+    "deg_padj_005": 6600,
+    "deg_up": 3419,
+    "deg_down": 3181,
+    "na_padj": 0
+  },
+  "sha256": {
+    "counts_csv": "d6f6932d3f18e0915dced4e43312a6b818a9ba930f0ee224ec76cb25c42e3f0e",
+    "samples_csv": "08cc2129895ef7fbdb0df5d054e55ea4e061e4c9e014679c4220fbb4b33830f9",
+    "metadata_roles_csv": "f4abcd9f9289dee4b9ae5e46a5e8b8b58fe55b0e46dba58ed96d9fd461111859",
+    "ref_deseq2_csv": "cbb51df17681cb1a674a8bc2bccf067519edc2b5be7dbbe2a834b4014d71f30a"
+  },
+  "extra_notes": {
+    "full_9_epithelial_group_x_batch": [
+      {
+        "batch1": 1,
+        "batch2": 2,
+        "batch3": 0,
+        "_row": "Basal"
+      },
+      {
+        "batch1": 1,
+        "batch2": 1,
+        "batch3": 1,
+        "_row": "LP"
+      },
+      {
+        "batch1": 1,
+        "batch2": 1,
+        "batch3": 1,
+        "_row": "ML"
+      }
+    ],
+    "lp_ml_group_x_batch": [
+      {
+        "batch1": 1,
+        "batch2": 1,
+        "batch3": 1,
+        "_row": "ML"
+      },
+      {
+        "batch1": 1,
+        "batch2": 1,
+        "batch3": 1,
+        "_row": "LP"
+      }
+    ],
+    "primary_reference_note": "Official GEO series_matrix explicitly records batch: 1, 2, 3 and Bioconductor RNAseq123 includes lane/batch (~ 0 + group + lane). Locked primary reference = ~ batch + group; sensitivity (~ group) logged separately.",
+    "sensitivity_nobatch_deg_padj_005": 5625
+  }
+}

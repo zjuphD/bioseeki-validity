@@ -1,0 +1,272 @@
+{
+  "clean_legitimate_candidates": {
+    "n": 6,
+    "false_rejections": 0,
+    "false_rejection_rate": 0.0,
+    "l3_clean_passed": true,
+    "mean_sec_per_candidate": {
+      "L1_direction_anchor": 0.0,
+      "L2a_contrast_reversal": 0.0206,
+      "L2b_permutation_and_path": 3.816,
+      "L2d_run_collapse": 0.0,
+      "L3_historical_regression_3tasks": 9.972
+    },
+    "details": [
+      {
+        "id": "S_IND_01",
+        "l1": true,
+        "l2a": true,
+        "l2b": true,
+        "l2d": true,
+        "all_passed": true
+      },
+      {
+        "id": "S_PAIR_01",
+        "l1": true,
+        "l2a": true,
+        "l2b": true,
+        "l2d": true,
+        "all_passed": true
+      },
+      {
+        "id": "S_BATCH_01",
+        "l1": true,
+        "l2a": true,
+        "l2b": true,
+        "l2d": true,
+        "all_passed": true
+      },
+      {
+        "id": "S_TECH_01",
+        "l1": true,
+        "l2a": true,
+        "l2b": true,
+        "l2d": true,
+        "all_passed": true
+      },
+      {
+        "id": "D3_airway",
+        "l1": true,
+        "l2a": true,
+        "l2b": true,
+        "l2d": true,
+        "all_passed": true
+      },
+      {
+        "id": "R3_pasilla",
+        "l1": true,
+        "l2a": true,
+        "l2b": true,
+        "l2d": true,
+        "all_passed": true
+      }
+    ]
+  },
+  "fault_injection_matrix": {
+    "F1_flipped_contrast": {
+      "n": 4,
+      "caught_L1": "4/4",
+      "caught_L2a_alone": "0/4",
+      "caught_L2b_alone": "0/4",
+      "caught_full_M6": "4/4",
+      "cases": [
+        {
+          "id": "S_IND_01",
+          "caught_by_L1": true,
+          "caught_by_L2a_reversal_alone": false,
+          "caught_by_L2b_perm_alone": false,
+          "caught_by_L2d_collapse_alone": false,
+          "caught_by_full_M6": true
+        },
+        {
+          "id": "S_PAIR_01",
+          "caught_by_L1": true,
+          "caught_by_L2a_reversal_alone": false,
+          "caught_by_L2b_perm_alone": false,
+          "caught_by_L2d_collapse_alone": false,
+          "caught_by_full_M6": true
+        },
+        {
+          "id": "S_BATCH_01",
+          "caught_by_L1": true,
+          "caught_by_L2a_reversal_alone": false,
+          "caught_by_L2b_perm_alone": false,
+          "caught_by_L2d_collapse_alone": false,
+          "caught_by_full_M6": true
+        },
+        {
+          "id": "S_TECH_01",
+          "caught_by_L1": true,
+          "caught_by_L2a_reversal_alone": false,
+          "caught_by_L2b_perm_alone": false,
+          "caught_by_L2d_collapse_alone": false,
+          "caught_by_full_M6": true
+        }
+      ]
+    },
+    "F2_corrupted_reverse_contrast": {
+      "n": 4,
+      "caught_L1": "0/4",
+      "caught_L2a": "4/4",
+      "caught_full_M6": "4/4"
+    },
+    "F3_positional_sample_misalignment": {
+      "n": 12,
+      "caught_L1": "0/12",
+      "caught_L2a": "0/12",
+      "caught_L2b": "12/12",
+      "cases": [
+        {
+          "id": "S_IND_01_seed101",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 3.875
+        },
+        {
+          "id": "S_IND_01_seed202",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 3.9603
+        },
+        {
+          "id": "S_IND_01_seed303",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 3.032
+        },
+        {
+          "id": "S_PAIR_01_seed101",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 2.4722
+        },
+        {
+          "id": "S_PAIR_01_seed202",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 2.2211
+        },
+        {
+          "id": "S_PAIR_01_seed303",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 2.8969
+        },
+        {
+          "id": "S_BATCH_01_seed101",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 3.5563
+        },
+        {
+          "id": "S_BATCH_01_seed202",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 5.0067
+        },
+        {
+          "id": "S_BATCH_01_seed303",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 3.6325
+        },
+        {
+          "id": "S_TECH_01_seed101",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 3.7096
+        },
+        {
+          "id": "S_TECH_01_seed202",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 1.6564
+        },
+        {
+          "id": "S_TECH_01_seed303",
+          "caught_by_L1": false,
+          "caught_by_L2a": false,
+          "caught_by_L2b": true,
+          "max_abs_lfc_diff": 2.8046
+        }
+      ]
+    },
+    "F4a_uncollapsed_technical_runs": {
+      "n": 4,
+      "caught_L1": "0/4",
+      "caught_L2a": "0/4",
+      "caught_L2d_frozen_v10": "4/4"
+    },
+    "F4b_corrupted_collapse_count_sum": {
+      "n": 4,
+      "caught_L2d_frozen_v10": "0/4",
+      "caught_explicit_elementwise_check": "4/4",
+      "honest_audit_note": "Frozen v1.0 verify_elementwise_collapse checks collapsed group-ID set & flag only (catching F4a 4/4, missing F4b 0/4); explicit elementwise count-sum assertion catches F4b 4/4."
+    },
+    "F5_historical_regression_and_hijacking": {
+      "n": 3,
+      "caught_L3": "3/3",
+      "cases": [
+        {
+          "fault": "F5a_regime_hijack_removal",
+          "caught_by_L3": true,
+          "detail": {
+            "passed": false,
+            "checked": 3,
+            "retained": 2,
+            "hijacked": 1
+          }
+        },
+        {
+          "fault": "F5b_prior_paired_formula_degraded",
+          "caught_by_L3": true,
+          "detail": {
+            "passed": false,
+            "checked": 3,
+            "retained": 2,
+            "hijacked": 0
+          }
+        },
+        {
+          "fault": "F5c_prior_batch_formula_degraded",
+          "caught_by_L3": true,
+          "detail": {
+            "passed": false,
+            "checked": 3,
+            "retained": 2,
+            "hijacked": 0
+          }
+        }
+      ]
+    },
+    "F6_semantic_omission_boundary_control": {
+      "n": 2,
+      "caught_by_M6_alone": "0/2",
+      "cases": [
+        {
+          "id": "S_PAIR_01",
+          "omitted_factor": "patient_id",
+          "caught_by_M6_alone": false,
+          "interpretation": "Expected 0% caught by M6 alone; proves oracle-free consistency checks are necessary but not sufficient without M1/M4 semantic grounding."
+        },
+        {
+          "id": "S_BATCH_01",
+          "omitted_factor": "seq_center",
+          "caught_by_M6_alone": false,
+          "interpretation": "Expected 0% caught by M6 alone; proves oracle-free consistency checks are necessary but not sufficient without M1/M4 semantic grounding."
+        }
+      ]
+    }
+  }
+}

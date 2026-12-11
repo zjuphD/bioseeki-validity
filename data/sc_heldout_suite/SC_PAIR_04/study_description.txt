@@ -1,0 +1,1 @@
+Paired single-cell RNA-seq stimulation study of 4 human patients whose PBMCs were split into paired control and IFN-beta stimulated aliquots across 3 cell types (`cell_type`). Column `donor_tag` identifies the paired biological donor/patient present in both conditions. Account for donor pairing in pseudobulk differential expression of CD14_Mono comparing stimulated vs control.

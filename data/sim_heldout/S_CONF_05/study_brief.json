@@ -1,0 +1,11 @@
+{
+  "case_id": "S_CONF_05",
+  "study_description": "All 4 control libraries were prepared and sequenced in BatchA, whereas all 4 treated libraries were prepared and sequenced one month later in BatchB (recorded in column 'prep_run').",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "modality": "scrna_pseudobulk",
+  "condition_column": "condition",
+  "cell_type_column": "cell_type",
+  "target_cell_type": "CD4_T",
+  "numerator": "stimulated",
+  "denominator": "control"
+}

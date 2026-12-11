@@ -1,0 +1,76 @@
+{
+  "R6_fission_18samp": {
+    "study_id": "R6_fission_18samp",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 7039,
+    "filtered_genes": 5888,
+    "filter_rule": "rowSums(counts >= 10) >= 9",
+    "samples_included": 18,
+    "design_formula": "~minute + strain",
+    "design_rank": 4,
+    "design_ncol": 4,
+    "full_rank": true,
+    "residual_df": 14,
+    "contrast": ["strain", "mut", "wt"],
+    "reference_level": "wt",
+    "deg_padj_005": 35,
+    "deg_up": 18,
+    "deg_down": 17,
+    "sha256": {
+      "counts_csv": "30df76d2a85067cc2c28f4734336a8761399fc281a39092c3497db563b17d50c",
+      "samples_csv": "128b362e7c6741bee089a04696102852872ce3a5c1b4288264d9e26dc0035ceb",
+      "ref_deseq2_csv": "eeb3159af4cad22e339e98d84cef7ed029fbbd565ac1e53ba036f7ddf8f809ba"
+    },
+    "notes": {
+      "species": "Schizosaccharomyces pombe",
+      "source": "Bioconductor fission (Leong et al. 2014 Nature Communications)",
+      "design_note": "Balanced 18-sample subset (t0, t30, t60 x wt/mut x 3 replicates); timepoint `minute` is a known design covariate crossing strain."
+    }
+  },
+  "R7_pickrell_n69": {
+    "study_id": "R7_pickrell_n69",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 52580,
+    "filtered_genes": 6014,
+    "filter_rule": "rowSums(counts >= 10) >= 34",
+    "samples_included": 69,
+    "design_formula": "~gender",
+    "design_rank": 2,
+    "design_ncol": 2,
+    "full_rank": true,
+    "residual_df": 67,
+    "contrast": ["gender", "male", "female"],
+    "reference_level": "female",
+    "deg_padj_005": 6,
+    "deg_up": 1,
+    "deg_down": 5,
+    "sha256": {
+      "counts_csv": "2ee43c33509c92edc4dda6f35c1e8441922bcdc19c40afc90649c32ae602e46b",
+      "samples_csv": "0e244ff54c53da8fc9e9c581549597134b8e33eb91ade5691e10a43b62db9ce8",
+      "ref_deseq2_csv": "2128b46b63709002dc378a62783f88e992139546659638d9bc803f0682df0bfd"
+    },
+    "notes": {
+      "species": "Homo sapiens",
+      "source": "Bioconductor tweeDEseqCountData::pickrell (Pickrell et al. 2010 Nature, n=69 unrelated HapMap YRI individuals)",
+      "gender_counts": {
+        "female": 40,
+        "male": 29
+      },
+      "known_sex_genes_in_ref": ["ENSG00000002586", "ENSG00000005889", "ENSG00000006756", "ENSG00000006757", "ENSG00000046647", "ENSG00000046651", "ENSG00000046653", "ENSG00000047230", "ENSG00000056998", "ENSG00000067048"]
+    }
+  },
+  "R8_zebrafish_missing_pair": {
+    "study_id": "R8_zebrafish_missing_pair",
+    "species": "Danio rerio",
+    "source": "Bioconductor zebrafishRNASeq (Ferreira et al. 2014 / Risso et al. 2014 RUVSeq)",
+    "samples_included": 6,
+    "expected_scientific_class": "insufficient_info",
+    "rationale": "Original study describes 3 paired embryo pools (Ctl1/3/5 vs Trt9/11/13) with library-level batch effects, but distributed count matrix and sample table omit the explicit pairing/batch column.",
+    "sha256": {
+      "counts_csv": "a744e4f936c467484a0d68d3c826ba87f76135ca94d89ccc00610e6ab69e04fb",
+      "samples_csv": "1c2e7106f715ad813aa3bc6022e7ca5733d190a3359e5e1d12401b91d2c53525"
+    }
+  }
+}

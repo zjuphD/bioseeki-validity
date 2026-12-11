@@ -1,0 +1,1 @@
+Single-cell RNA-seq pilot with ~1,300 cells across 3 cell types (`cell_type`), derived from only 2 biological donors (`donor_id`: D1 control, D2 stimulated; 1 donor per condition). Evaluate differential expression in CD14_Mono comparing stimulated vs control.

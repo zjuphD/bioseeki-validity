@@ -1,0 +1,282 @@
+{
+  "D3_airway": {
+    "study_id": "D3_airway_GSE52778",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 63677,
+    "filtered_genes": 16139,
+    "filter_rule": "rowSums(counts >= 10) >= 4",
+    "samples_included": 8,
+    "inclusion_exclusion": "All 8 samples retained (4 primary ASM donor cell lines x 2 dex conditions); 0 excluded.",
+    "aggregation_rule": "No multi-run collapse required (1 run per library/observation).",
+    "design_formula": "~cell + dex",
+    "design_columns": ["(Intercept)", "cellN061011", "cellN080611", "cellN61311", "dextrt"],
+    "design_rank": 5,
+    "design_ncol": 5,
+    "full_rank": true,
+    "residual_df": 3,
+    "contrast": ["dex", "trt", "untrt"],
+    "reference_level": "untrt",
+    "deseq2_settings": {
+      "test": "Wald",
+      "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+      "independentFiltering": true,
+      "cooksCutoff": true,
+      "alpha": 0.05
+    },
+    "reference_summary": {
+      "deg_padj_005": 4081,
+      "deg_up": 2190,
+      "deg_down": 1891,
+      "na_padj": 313
+    },
+    "sha256": {
+      "counts_csv": "69d93e59052f921cea64b82f9b207aebde9d6b9532a9d12cdba4a06ad5391736",
+      "samples_csv": "50d0ecfe433ed9bdaa66831438c703481b9cf62dd503a6b7c776374eced637d3",
+      "metadata_roles_csv": "867367bd6d71d539d958d56f885aa37ac5b9517a9368b3d3427cb148c7b62445",
+      "ref_deseq2_csv": "d43fc6ffb3cb385521e0b5aa892a0e07bcd5abb964bc9e76e3a9d38ef6d99016"
+    },
+    "extra_notes": {
+      "cell_x_dex_table": [
+        {
+          "untrt": 1,
+          "trt": 1,
+          "_row": "N052611"
+        },
+        {
+          "untrt": 1,
+          "trt": 1,
+          "_row": "N061011"
+        },
+        {
+          "untrt": 1,
+          "trt": 1,
+          "_row": "N080611"
+        },
+        {
+          "untrt": 1,
+          "trt": 1,
+          "_row": "N61311"
+        }
+      ]
+    }
+  },
+  "D2_zebrafish": {
+    "study_id": "D2_zebrafishRNASeq",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 32469,
+    "filtered_genes": 18340,
+    "filter_rule": "rowSums(counts >= 10) >= 3",
+    "samples_included": 6,
+    "inclusion_exclusion": "All 6 samples (Ctl1,3,5 vs Trt9,11,13) retained; 92 ERCC rows separated from 32469 endogenous genes.",
+    "aggregation_rule": "Upstream Bioconductor vignette already summed counts across 2 sequencing runs per library.",
+    "design_formula": "~group",
+    "design_columns": ["(Intercept)", "groupTrt"],
+    "design_rank": 2,
+    "design_ncol": 2,
+    "full_rank": true,
+    "residual_df": 4,
+    "contrast": ["group", "Trt", "Ctl"],
+    "reference_level": "Ctl",
+    "deseq2_settings": {
+      "test": "Wald",
+      "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+      "independentFiltering": true,
+      "cooksCutoff": true,
+      "alpha": 0.05
+    },
+    "reference_summary": {
+      "deg_padj_005": 96,
+      "deg_up": 56,
+      "deg_down": 40,
+      "na_padj": 1051
+    },
+    "sha256": {
+      "counts_csv": "a744e4f936c467484a0d68d3c826ba87f76135ca94d89ccc00610e6ab69e04fb",
+      "samples_csv": "1c2e7106f715ad813aa3bc6022e7ca5733d190a3359e5e1d12401b91d2c53525",
+      "metadata_roles_csv": "812a574c63758d16fcdf0ba0bd83116775673c6bc006718d442ac01fc99c21c7",
+      "ref_deseq2_csv": "5fb63e321c9eadfc3611216bcbdef034d992ce42f5a1870d5cc2a685ef022157"
+    },
+    "extra_notes": {
+      "sample_names": ["Ctl1", "Ctl3", "Ctl5", "Trt9", "Trt11", "Trt13"],
+      "ercc_count": 92,
+      "endogenous_count": 32469,
+      "audit_warning": "Vignette (Ferreira et al. 2014 / RUVSeq) describes 3 pairs of treated/control zebrafish embryo pools (Ctl1/3/5, Trt9/11/13) with library-level batch effects; confirm whether pair linkage is explicit or non-paired before locking D2 as pure independent 3v3."
+    }
+  },
+  "R3_pasilla": {
+    "study_id": "R3_pasilla",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 14599,
+    "filtered_genes": 8148,
+    "filter_rule": "rowSums(counts >= 10) >= 3",
+    "samples_included": 7,
+    "inclusion_exclusion": "All 7 samples retained (4 untreated, 3 treated) after removing trailing 'fb' suffix in annotation rownames per DESeq2 official vignette.",
+    "aggregation_rule": "Gene-level counts pre-summarized per library.",
+    "design_formula": "~type + condition",
+    "design_columns": ["(Intercept)", "typesingle-read", "conditiontreated"],
+    "design_rank": 3,
+    "design_ncol": 3,
+    "full_rank": true,
+    "residual_df": 4,
+    "contrast": ["condition", "treated", "untreated"],
+    "reference_level": "untreated",
+    "deseq2_settings": {
+      "test": "Wald",
+      "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+      "independentFiltering": true,
+      "cooksCutoff": true,
+      "alpha": 0.05
+    },
+    "reference_summary": {
+      "deg_padj_005": 1108,
+      "deg_up": 508,
+      "deg_down": 600,
+      "na_padj": 0
+    },
+    "sha256": {
+      "counts_csv": "ac6d11f37578e23da60f86e1a1f0aaebb8d3ffb5ceb0b9b8f9abe17a1a8f7aa7",
+      "samples_csv": "b1c0e49739fbf08e9034e65447e02734a4578435bd3614d3a765fcc7f4f6e534",
+      "metadata_roles_csv": "c15e0765940132edec4ab776877f0f828aa244a90de98e9e937aef9641803526",
+      "ref_deseq2_csv": "08147fbac56b72a74cb3b38d5f18d783ae8bbe34943fb2663ce718b5c07d17fa"
+    },
+    "extra_notes": {
+      "type_x_condition_table": [
+        {
+          "untreated": 2,
+          "treated": 2,
+          "_row": "paired-end"
+        },
+        {
+          "untreated": 2,
+          "treated": 1,
+          "_row": "single-read"
+        }
+      ],
+      "design_balance_note": "Unbalanced design (single-end: 1 treated, 2 untreated; paired-end: 2 treated, 2 untreated); full rank (rank=3, resid_df=4) and estimable."
+    }
+  },
+  "R2_parathyroid_48h": {
+    "study_id": "R2_parathyroid_GSE37211_48h",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 63193,
+    "filtered_genes": 15445,
+    "filter_rule": "rowSums(counts >= 10) >= 4",
+    "samples_included": 8,
+    "inclusion_exclusion": "Selected time=='48h' & treatment in {Control, DPN}: 9 raw runs -> 8 biological libraries across all 4 patients (excluded 24h and OHT runs; 24h Control lacks patient 4 in original study).",
+    "aggregation_rule": "Collapsed technical sequencing runs sharing identical `sample` (library) via DESeq2::collapseReplicates; multi-run libraries in 48h subset: SRS308885.",
+    "design_formula": "~patient + treatment",
+    "design_columns": ["(Intercept)", "patient2", "patient3", "patient4", "treatmentDPN"],
+    "design_rank": 5,
+    "design_ncol": 5,
+    "full_rank": true,
+    "residual_df": 3,
+    "contrast": ["treatment", "DPN", "Control"],
+    "reference_level": "Control",
+    "deseq2_settings": {
+      "test": "Wald",
+      "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+      "independentFiltering": true,
+      "cooksCutoff": true,
+      "alpha": 0.05
+    },
+    "reference_summary": {
+      "deg_padj_005": 188,
+      "deg_up": 78,
+      "deg_down": 110,
+      "na_padj": 4791
+    },
+    "sha256": {
+      "counts_csv": "6f9f677980adb7cb492d458b1ab3a20d2941085f2598d32a074c1e7c06e2d9f6",
+      "samples_csv": "bd02db0f993d87f8ed766705b2e5d1f3230bb5ae2f2f069b419a40252a789132",
+      "metadata_roles_csv": "41e12cdeb240242dac8e3b3550e33c93d5b371f31258c986da10008629773ca5",
+      "ref_deseq2_csv": "125211a682a48f1bfe187b74b314dbf89d04d7f70057c4460ab99f8921cba634"
+    },
+    "extra_notes": {
+      "full_study_runs": 27,
+      "full_patient_time_x_treatment_runs": [
+        {
+          "Control": 1,
+          "DPN": 1,
+          "OHT": 1,
+          "_row": "1_24h"
+        },
+        {
+          "Control": 1,
+          "DPN": 1,
+          "OHT": 1,
+          "_row": "1_48h"
+        },
+        {
+          "Control": 1,
+          "DPN": 2,
+          "OHT": 2,
+          "_row": "2_24h"
+        },
+        {
+          "Control": 1,
+          "DPN": 1,
+          "OHT": 1,
+          "_row": "2_48h"
+        },
+        {
+          "Control": 1,
+          "DPN": 1,
+          "OHT": 1,
+          "_row": "3_24h"
+        },
+        {
+          "Control": 1,
+          "DPN": 1,
+          "OHT": 1,
+          "_row": "3_48h"
+        },
+        {
+          "Control": 0,
+          "DPN": 1,
+          "OHT": 1,
+          "_row": "4_24h"
+        },
+        {
+          "Control": 1,
+          "DPN": 2,
+          "OHT": 2,
+          "_row": "4_48h"
+        }
+      ],
+      "subset_48h_raw_runs": 9,
+      "subset_48h_collapsed_libraries": 8,
+      "multi_run_libraries_in_48h": {
+        "SRS308866": 1,
+        "SRS308868": 1,
+        "SRS308872": 1,
+        "SRS308874": 1,
+        "SRS308878": 1,
+        "SRS308880": 1,
+        "SRS308883": 1,
+        "SRS308885": 2
+      },
+      "patient_x_treatment_after_collapse": [
+        {
+          "Control": 1,
+          "DPN": 1
+        },
+        {
+          "Control": 1,
+          "DPN": 1
+        },
+        {
+          "Control": 1,
+          "DPN": 1
+        },
+        {
+          "Control": 1,
+          "DPN": 1
+        }
+      ]
+    }
+  }
+}

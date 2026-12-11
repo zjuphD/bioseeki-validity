@@ -1,0 +1,62 @@
+{
+  "study_id": "D3_airway_GSE52778",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 63677,
+  "filtered_genes": 16139,
+  "filter_rule": "rowSums(counts >= 10) >= 4",
+  "samples_included": 8,
+  "inclusion_exclusion": "All 8 samples retained (4 primary ASM donor cell lines x 2 dex conditions); 0 excluded.",
+  "aggregation_rule": "No multi-run collapse required (1 run per library/observation).",
+  "design_formula": "~cell + dex",
+  "design_columns": ["(Intercept)", "cellN061011", "cellN080611", "cellN61311", "dextrt"],
+  "design_rank": 5,
+  "design_ncol": 5,
+  "full_rank": true,
+  "residual_df": 3,
+  "contrast": ["dex", "trt", "untrt"],
+  "reference_level": "untrt",
+  "deseq2_settings": {
+    "test": "Wald",
+    "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+    "independentFiltering": true,
+    "cooksCutoff": true,
+    "alpha": 0.05
+  },
+  "reference_summary": {
+    "deg_padj_005": 4081,
+    "deg_up": 2190,
+    "deg_down": 1891,
+    "na_padj": 313
+  },
+  "sha256": {
+    "counts_csv": "69d93e59052f921cea64b82f9b207aebde9d6b9532a9d12cdba4a06ad5391736",
+    "samples_csv": "50d0ecfe433ed9bdaa66831438c703481b9cf62dd503a6b7c776374eced637d3",
+    "metadata_roles_csv": "867367bd6d71d539d958d56f885aa37ac5b9517a9368b3d3427cb148c7b62445",
+    "ref_deseq2_csv": "d43fc6ffb3cb385521e0b5aa892a0e07bcd5abb964bc9e76e3a9d38ef6d99016"
+  },
+  "extra_notes": {
+    "cell_x_dex_table": [
+      {
+        "untrt": 1,
+        "trt": 1,
+        "_row": "N052611"
+      },
+      {
+        "untrt": 1,
+        "trt": 1,
+        "_row": "N061011"
+      },
+      {
+        "untrt": 1,
+        "trt": 1,
+        "_row": "N080611"
+      },
+      {
+        "untrt": 1,
+        "trt": 1,
+        "_row": "N61311"
+      }
+    ]
+  }
+}

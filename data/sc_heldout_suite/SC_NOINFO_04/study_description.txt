@@ -1,0 +1,1 @@
+Pooled single-cell RNA-seq PBMC dataset (`cell_type`, `condition`, `capture_pool`). Note: SNP/hashtag demultiplexing was not performed, so biological donor/patient identities are missing and unavailable; it is unknown how many independent donors contributed cells to each condition. Target cell type: CD14_Mono, stimulated vs control.

@@ -1,0 +1,11 @@
+{
+  "case_id": "S_NULL_21",
+  "study_description": "Independent biological replicates (4 control, 4 treated) processed in a single batch; column 'treatment_arm' indicates group assignment.",
+  "target_comparison": {
+    "variable": "treatment_arm",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

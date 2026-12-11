@@ -1,0 +1,1 @@
+Single-cell RNA-seq cohort of 8 independent human subjects (4 control, 4 stimulated) across 3 PBMC cell types (`cell_type`). Column `subject_key` identifies each independent biological donor/patient. Perform donor-level pseudobulk differential expression in CD4_T comparing stimulated vs control.

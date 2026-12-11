@@ -1,0 +1,33 @@
+{
+  "study_id": "R7_pickrell_n69",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 52580,
+  "filtered_genes": 6014,
+  "filter_rule": "rowSums(counts >= 10) >= 34",
+  "samples_included": 69,
+  "design_formula": "~gender",
+  "design_rank": 2,
+  "design_ncol": 2,
+  "full_rank": true,
+  "residual_df": 67,
+  "contrast": ["gender", "male", "female"],
+  "reference_level": "female",
+  "deg_padj_005": 6,
+  "deg_up": 1,
+  "deg_down": 5,
+  "sha256": {
+    "counts_csv": "2ee43c33509c92edc4dda6f35c1e8441922bcdc19c40afc90649c32ae602e46b",
+    "samples_csv": "0e244ff54c53da8fc9e9c581549597134b8e33eb91ade5691e10a43b62db9ce8",
+    "ref_deseq2_csv": "2128b46b63709002dc378a62783f88e992139546659638d9bc803f0682df0bfd"
+  },
+  "notes": {
+    "species": "Homo sapiens",
+    "source": "Bioconductor tweeDEseqCountData::pickrell (Pickrell et al. 2010 Nature, n=69 unrelated HapMap YRI individuals)",
+    "gender_counts": {
+      "female": 40,
+      "male": 29
+    },
+    "known_sex_genes_in_ref": ["ENSG00000002586", "ENSG00000005889", "ENSG00000006756", "ENSG00000006757", "ENSG00000046647", "ENSG00000046651", "ENSG00000046653", "ENSG00000047230", "ENSG00000056998", "ENSG00000067048"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "S_PAIR_04",
+  "study_description": "Paired before-and-after treatment study across 4 human donors; each donor (column 'cell_line') contributed one matched control and one treated biological sample.",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

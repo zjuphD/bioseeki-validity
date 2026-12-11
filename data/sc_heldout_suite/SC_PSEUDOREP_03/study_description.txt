@@ -1,0 +1,1 @@
+Single-cell RNA-seq dataset with 1512 sequenced cells across 3 cell types (`cell_type`). Column `indiv_id` identifies the biological donor of origin: all control cells come from one donor (DONOR_CTRL_ONLY) and all stimulated cells come from one donor (DONOR_STIM_ONLY). Evaluate biological differential expression in B_cell comparing stimulated vs control.

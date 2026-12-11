@@ -1,0 +1,29 @@
+{
+  "study_id": "R6_fission_18samp",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 7039,
+  "filtered_genes": 5888,
+  "filter_rule": "rowSums(counts >= 10) >= 9",
+  "samples_included": 18,
+  "design_formula": "~minute + strain",
+  "design_rank": 4,
+  "design_ncol": 4,
+  "full_rank": true,
+  "residual_df": 14,
+  "contrast": ["strain", "mut", "wt"],
+  "reference_level": "wt",
+  "deg_padj_005": 35,
+  "deg_up": 18,
+  "deg_down": 17,
+  "sha256": {
+    "counts_csv": "30df76d2a85067cc2c28f4734336a8761399fc281a39092c3497db563b17d50c",
+    "samples_csv": "128b362e7c6741bee089a04696102852872ce3a5c1b4288264d9e26dc0035ceb",
+    "ref_deseq2_csv": "eeb3159af4cad22e339e98d84cef7ed029fbbd565ac1e53ba036f7ddf8f809ba"
+  },
+  "notes": {
+    "species": "Schizosaccharomyces pombe",
+    "source": "Bioconductor fission (Leong et al. 2014 Nature Communications)",
+    "design_note": "Balanced 18-sample subset (t0, t30, t60 x wt/mut x 3 replicates); timepoint `minute` is a known design covariate crossing strain."
+  }
+}

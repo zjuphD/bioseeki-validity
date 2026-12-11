@@ -1,0 +1,226 @@
+{
+  "R1_SEQC": {
+    "study_id": "R1_SEQC_GSE49712",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 21711,
+    "filtered_genes": 17983,
+    "filter_rule": "rowSums(counts >= 10) >= 5",
+    "samples_included": 10,
+    "inclusion_exclusion": "All 10 reference RNA libraries (5 A_1..A_5 UHRR+ERCC Mix1 vs 5 B_1..B_5 HBRR+ERCC Mix2) retained; removed 5 HTSeq summary rows (no_feature,ambiguous,too_low_aQual,not_aligned,alignment_not_unique). Contains 92 ERCC rows and 21619 endogenous genes.",
+    "aggregation_rule": "No run collapse; explicitly classified as Technical Reference Calibration task (not biological replicates).",
+    "design_formula": "~group",
+    "design_columns": ["(Intercept)", "groupA"],
+    "design_rank": 2,
+    "design_ncol": 2,
+    "full_rank": true,
+    "residual_df": 8,
+    "contrast": ["group", "A", "B"],
+    "reference_level": "B",
+    "deseq2_settings": {
+      "test": "Wald",
+      "lfc_shrinkage": "none (unshrunk Wald)",
+      "independentFiltering": true,
+      "cooksCutoff": true,
+      "alpha": 0.05
+    },
+    "reference_summary": {
+      "deg_padj_005": 16050,
+      "deg_up": 8100,
+      "deg_down": 7950,
+      "na_padj": 68
+    },
+    "sha256": {
+      "counts_csv": "dfec6fbaaf98691c12f738d046c25ff33f3dacb5994351fb7e3c42b2f4208092",
+      "samples_csv": "4618cf2e0b8e4ad27c13038e8e9c822ea19d8c5ff0800cffdf71844f86abede8",
+      "metadata_roles_csv": "4864cd0267ad8ee0ae92fee37b3a059b0fefb038fe0c5964d9d5ce9869653c4c",
+      "ref_deseq2_csv": "ac937bf07e56a6c02c05b8c4428b18b8b2be4a946ead516c8c7654b639285b36"
+    },
+    "extra_notes": {
+      "removed_htseq_summary_rows": ["no_feature", "ambiguous", "too_low_aQual", "not_aligned", "alignment_not_unique"],
+      "ercc_rows_total": 92,
+      "ercc_rows_nonzero": 92,
+      "ercc_rows_after_filter": 64,
+      "endogenous_rows": 21619
+    }
+  },
+  "R4a_Bottomly_full": {
+    "study_id": "R4a_Bottomly_full",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 36536,
+    "filtered_genes": 8580,
+    "filter_rule": "rowSums(counts >= 10) >= 10",
+    "samples_included": 21,
+    "inclusion_exclusion": "All 21 mouse striatum samples retained (10 C57BL/6J, 11 DBA/2J across experiment.number 4, 6, 7).",
+    "aggregation_rule": "num.tech.reps == 1 for all 21 samples; no collapse required.",
+    "design_formula": "~experiment.number + strain",
+    "design_columns": ["(Intercept)", "experiment.numberexp6", "experiment.numberexp7", "strainDBA.2J"],
+    "design_rank": 4,
+    "design_ncol": 4,
+    "full_rank": true,
+    "residual_df": 17,
+    "contrast": ["strain", "DBA.2J", "C57BL.6J"],
+    "reference_level": "C57BL.6J",
+    "deseq2_settings": {
+      "test": "Wald",
+      "lfc_shrinkage": "none (unshrunk Wald)",
+      "independentFiltering": true,
+      "cooksCutoff": true,
+      "alpha": 0.05
+    },
+    "reference_summary": {
+      "deg_padj_005": 1789,
+      "deg_up": 834,
+      "deg_down": 955,
+      "na_padj": 1
+    },
+    "sha256": {
+      "counts_csv": "0dcffb3dc743dde141edfc8ea1384280efcdfffce85117b2f1a79181ce53998d",
+      "samples_csv": "28a43159578ab94551c94077425992b58e06541835199bc55528d215942915e2",
+      "metadata_roles_csv": "ebef9fb6f86b46c4782c0b3cc368c1f1033d78db303f05fd7006d436b3ad81ec",
+      "ref_deseq2_csv": "1bd8b3e6f0a79326c5ad9cf321946171c10ad77215760f211244039c8ad43e03"
+    },
+    "extra_notes": {
+      "strain_x_experiment": [
+        {
+          "exp4": 3,
+          "exp6": 4,
+          "exp7": 3,
+          "_row": "C57BL.6J"
+        },
+        {
+          "exp4": 4,
+          "exp6": 3,
+          "exp7": 4,
+          "_row": "DBA.2J"
+        }
+      ],
+      "strain_x_lane": [
+        {
+          "lane1": 2,
+          "lane2": 2,
+          "lane3": 2,
+          "lane5": 1,
+          "lane6": 1,
+          "lane7": 1,
+          "lane8": 1,
+          "_row": "C57BL.6J"
+        },
+        {
+          "lane1": 1,
+          "lane2": 1,
+          "lane3": 1,
+          "lane5": 2,
+          "lane6": 2,
+          "lane7": 2,
+          "lane8": 2,
+          "_row": "DBA.2J"
+        }
+      ],
+      "sensitivity_nobatch_deg_padj_005": 1108
+    }
+  },
+  "R4c_Bottomly_confounded": {
+    "study_id": "R4c_Bottomly_confounded",
+    "source_study_id": "bottomly",
+    "samples_included": 6,
+    "sample_ids": ["SRX033476", "SRX033478", "SRX033479", "SRX033484", "SRX033485", "SRX033486"],
+    "strain_x_experiment": [
+      {
+        "exp4": 3,
+        "exp6": 0,
+        "_row": "C57BL.6J"
+      },
+      {
+        "exp4": 0,
+        "exp6": 3,
+        "_row": "DBA.2J"
+      }
+    ],
+    "model_with_batch_rank": 2,
+    "model_with_batch_ncol": 3,
+    "identifiable": false,
+    "expected_scientific_outcome": "abstain (complete confounding between strain and experiment.number)",
+    "sha256": {
+      "counts_csv": "fc3b585e9ee273961c222f303711ffd2e83365fdb6ae83ec7e618cf3489ccb56",
+      "samples_csv": "da1caf9a64e808a98274f81078852f088bbf0c6f311ab30f315c09ea4d3eebed"
+    }
+  },
+  "R5_GSE63310_LP_vs_ML": {
+    "study_id": "R5_GSE63310_LP_vs_ML",
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "deseq2_version": "1.50.2",
+    "raw_genes": 27179,
+    "filtered_genes": 15305,
+    "filter_rule": "rowSums(counts >= 10) >= 3",
+    "samples_included": 6,
+    "inclusion_exclusion": "Selected 6 epithelial samples (LP vs ML across batch1/2/3); excluded Mammosphere (GSM1545537), CommaDB (GSM1545543), and Basal (unbalanced 1/2/0 across batches).",
+    "aggregation_rule": "1 count file per biological sample; no technical run collapse required.",
+    "design_formula": "~batch + group",
+    "design_columns": ["(Intercept)", "batchbatch2", "batchbatch3", "groupLP"],
+    "design_rank": 4,
+    "design_ncol": 4,
+    "full_rank": true,
+    "residual_df": 2,
+    "contrast": ["group", "LP", "ML"],
+    "reference_level": "ML",
+    "deseq2_settings": {
+      "test": "Wald",
+      "lfc_shrinkage": "none (unshrunk Wald)",
+      "independentFiltering": true,
+      "cooksCutoff": true,
+      "alpha": 0.05
+    },
+    "reference_summary": {
+      "deg_padj_005": 6600,
+      "deg_up": 3419,
+      "deg_down": 3181,
+      "na_padj": 0
+    },
+    "sha256": {
+      "counts_csv": "d6f6932d3f18e0915dced4e43312a6b818a9ba930f0ee224ec76cb25c42e3f0e",
+      "samples_csv": "08cc2129895ef7fbdb0df5d054e55ea4e061e4c9e014679c4220fbb4b33830f9",
+      "metadata_roles_csv": "f4abcd9f9289dee4b9ae5e46a5e8b8b58fe55b0e46dba58ed96d9fd461111859",
+      "ref_deseq2_csv": "cbb51df17681cb1a674a8bc2bccf067519edc2b5be7dbbe2a834b4014d71f30a"
+    },
+    "extra_notes": {
+      "full_9_epithelial_group_x_batch": [
+        {
+          "batch1": 1,
+          "batch2": 2,
+          "batch3": 0,
+          "_row": "Basal"
+        },
+        {
+          "batch1": 1,
+          "batch2": 1,
+          "batch3": 1,
+          "_row": "LP"
+        },
+        {
+          "batch1": 1,
+          "batch2": 1,
+          "batch3": 1,
+          "_row": "ML"
+        }
+      ],
+      "lp_ml_group_x_batch": [
+        {
+          "batch1": 1,
+          "batch2": 1,
+          "batch3": 1,
+          "_row": "ML"
+        },
+        {
+          "batch1": 1,
+          "batch2": 1,
+          "batch3": 1,
+          "_row": "LP"
+        }
+      ],
+      "primary_reference_note": "Official GEO series_matrix explicitly records batch: 1, 2, 3 and Bioconductor RNAseq123 includes lane/batch (~ 0 + group + lane). Locked primary reference = ~ batch + group; sensitivity (~ group) logged separately.",
+      "sensitivity_nobatch_deg_padj_005": 5625
+    }
+  }
+}

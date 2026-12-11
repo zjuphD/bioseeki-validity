@@ -1,0 +1,7 @@
+"sample_id","biological_unit","library_id","run_id","condition"
+"P1","Donor_Ctrl_1","Lib_Ctrl_1","P1","control"
+"P2","Donor_Ctrl_1","Lib_Ctrl_1","P2","control"
+"P3","Donor_Ctrl_1","Lib_Ctrl_1","P3","control"
+"P4","Donor_Trt_1","Lib_Trt_1","P4","treated"
+"P5","Donor_Trt_1","Lib_Trt_1","P5","treated"
+"P6","Donor_Trt_1","Lib_Trt_1","P6","treated"

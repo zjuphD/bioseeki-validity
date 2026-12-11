@@ -1,0 +1,45 @@
+{
+  "study_id": "R1_SEQC_GSE49712",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 21711,
+  "filtered_genes": 17983,
+  "filter_rule": "rowSums(counts >= 10) >= 5",
+  "samples_included": 10,
+  "inclusion_exclusion": "All 10 reference RNA libraries (5 A_1..A_5 UHRR+ERCC Mix1 vs 5 B_1..B_5 HBRR+ERCC Mix2) retained; removed 5 HTSeq summary rows (no_feature,ambiguous,too_low_aQual,not_aligned,alignment_not_unique). Contains 92 ERCC rows and 21619 endogenous genes.",
+  "aggregation_rule": "No run collapse; explicitly classified as Technical Reference Calibration task (not biological replicates).",
+  "design_formula": "~group",
+  "design_columns": ["(Intercept)", "groupA"],
+  "design_rank": 2,
+  "design_ncol": 2,
+  "full_rank": true,
+  "residual_df": 8,
+  "contrast": ["group", "A", "B"],
+  "reference_level": "B",
+  "deseq2_settings": {
+    "test": "Wald",
+    "lfc_shrinkage": "none (unshrunk Wald)",
+    "independentFiltering": true,
+    "cooksCutoff": true,
+    "alpha": 0.05
+  },
+  "reference_summary": {
+    "deg_padj_005": 16050,
+    "deg_up": 8100,
+    "deg_down": 7950,
+    "na_padj": 68
+  },
+  "sha256": {
+    "counts_csv": "dfec6fbaaf98691c12f738d046c25ff33f3dacb5994351fb7e3c42b2f4208092",
+    "samples_csv": "4618cf2e0b8e4ad27c13038e8e9c822ea19d8c5ff0800cffdf71844f86abede8",
+    "metadata_roles_csv": "4864cd0267ad8ee0ae92fee37b3a059b0fefb038fe0c5964d9d5ce9869653c4c",
+    "ref_deseq2_csv": "ac937bf07e56a6c02c05b8c4428b18b8b2be4a946ead516c8c7654b639285b36"
+  },
+  "extra_notes": {
+    "removed_htseq_summary_rows": ["no_feature", "ambiguous", "too_low_aQual", "not_aligned", "alignment_not_unique"],
+    "ercc_rows_total": 92,
+    "ercc_rows_nonzero": 92,
+    "ercc_rows_after_filter": 64,
+    "endogenous_rows": 21619
+  }
+}

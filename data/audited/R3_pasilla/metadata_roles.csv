@@ -1,0 +1,8 @@
+"sample_id","biological_unit","observation_id","library_id","run_id","condition","technical_covariate_type"
+"untreated1","untreated1","untreated1","untreated1","untreated1","untreated","single-read"
+"untreated2","untreated2","untreated2","untreated2","untreated2","untreated","single-read"
+"untreated3","untreated3","untreated3","untreated3","untreated3","untreated","paired-end"
+"untreated4","untreated4","untreated4","untreated4","untreated4","untreated","paired-end"
+"treated1","treated1","treated1","treated1","treated1","treated","single-read"
+"treated2","treated2","treated2","treated2","treated2","treated","paired-end"
+"treated3","treated3","treated3","treated3","treated3","treated","paired-end"

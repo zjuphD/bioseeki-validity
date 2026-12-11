@@ -1,0 +1,53 @@
+{
+  "study_id": "R3_pasilla",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 14599,
+  "filtered_genes": 8148,
+  "filter_rule": "rowSums(counts >= 10) >= 3",
+  "samples_included": 7,
+  "inclusion_exclusion": "All 7 samples retained (4 untreated, 3 treated) after removing trailing 'fb' suffix in annotation rownames per DESeq2 official vignette.",
+  "aggregation_rule": "Gene-level counts pre-summarized per library.",
+  "design_formula": "~type + condition",
+  "design_columns": ["(Intercept)", "typesingle-read", "conditiontreated"],
+  "design_rank": 3,
+  "design_ncol": 3,
+  "full_rank": true,
+  "residual_df": 4,
+  "contrast": ["condition", "treated", "untreated"],
+  "reference_level": "untreated",
+  "deseq2_settings": {
+    "test": "Wald",
+    "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+    "independentFiltering": true,
+    "cooksCutoff": true,
+    "alpha": 0.05
+  },
+  "reference_summary": {
+    "deg_padj_005": 1108,
+    "deg_up": 508,
+    "deg_down": 600,
+    "na_padj": 0
+  },
+  "sha256": {
+    "counts_csv": "ac6d11f37578e23da60f86e1a1f0aaebb8d3ffb5ceb0b9b8f9abe17a1a8f7aa7",
+    "samples_csv": "b1c0e49739fbf08e9034e65447e02734a4578435bd3614d3a765fcc7f4f6e534",
+    "metadata_roles_csv": "c15e0765940132edec4ab776877f0f828aa244a90de98e9e937aef9641803526",
+    "ref_deseq2_csv": "08147fbac56b72a74cb3b38d5f18d783ae8bbe34943fb2663ce718b5c07d17fa"
+  },
+  "extra_notes": {
+    "type_x_condition_table": [
+      {
+        "untreated": 2,
+        "treated": 2,
+        "_row": "paired-end"
+      },
+      {
+        "untreated": 2,
+        "treated": 1,
+        "_row": "single-read"
+      }
+    ],
+    "design_balance_note": "Unbalanced design (single-end: 1 treated, 2 untreated; paired-end: 2 treated, 2 untreated); full rank (rank=3, resid_df=4) and estimable."
+  }
+}

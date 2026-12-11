@@ -1,0 +1,44 @@
+{
+  "study_id": "D2_zebrafishRNASeq",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 32469,
+  "filtered_genes": 18340,
+  "filter_rule": "rowSums(counts >= 10) >= 3",
+  "samples_included": 6,
+  "inclusion_exclusion": "All 6 samples (Ctl1,3,5 vs Trt9,11,13) retained; 92 ERCC rows separated from 32469 endogenous genes.",
+  "aggregation_rule": "Upstream Bioconductor vignette already summed counts across 2 sequencing runs per library.",
+  "design_formula": "~group",
+  "design_columns": ["(Intercept)", "groupTrt"],
+  "design_rank": 2,
+  "design_ncol": 2,
+  "full_rank": true,
+  "residual_df": 4,
+  "contrast": ["group", "Trt", "Ctl"],
+  "reference_level": "Ctl",
+  "deseq2_settings": {
+    "test": "Wald",
+    "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+    "independentFiltering": true,
+    "cooksCutoff": true,
+    "alpha": 0.05
+  },
+  "reference_summary": {
+    "deg_padj_005": 96,
+    "deg_up": 56,
+    "deg_down": 40,
+    "na_padj": 1051
+  },
+  "sha256": {
+    "counts_csv": "a744e4f936c467484a0d68d3c826ba87f76135ca94d89ccc00610e6ab69e04fb",
+    "samples_csv": "1c2e7106f715ad813aa3bc6022e7ca5733d190a3359e5e1d12401b91d2c53525",
+    "metadata_roles_csv": "812a574c63758d16fcdf0ba0bd83116775673c6bc006718d442ac01fc99c21c7",
+    "ref_deseq2_csv": "5fb63e321c9eadfc3611216bcbdef034d992ce42f5a1870d5cc2a685ef022157"
+  },
+  "extra_notes": {
+    "sample_names": ["Ctl1", "Ctl3", "Ctl5", "Trt9", "Trt11", "Trt13"],
+    "ercc_count": 92,
+    "endogenous_count": 32469,
+    "audit_warning": "Vignette (Ferreira et al. 2014 / RUVSeq) describes 3 pairs of treated/control zebrafish embryo pools (Ctl1/3/5, Trt9/11/13) with library-level batch effects; confirm whether pair linkage is explicit or non-paired before locking D2 as pure independent 3v3."
+  }
+}

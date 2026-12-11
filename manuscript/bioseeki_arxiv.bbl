@@ -1,0 +1,219 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acharya et~al.(2026)]{acharya2026structure}
+A.~Acharya, A.~Al Amin, and H.~Qin.
+\newblock Structure Before Intelligence: Gating What Agentic Scientific Workflows Release.
+\newblock \emph{arXiv preprint arXiv:2610.19507}, 2026.
+
+\bibitem[Bali{\'s} et~al.(2026)]{balis2026research}
+B.~Bali{\'s}, M.~Orzechowski, P.~Kica, M.~Dygas, and M.~Kuszewski.
+\newblock From Research Question to Scientific Workflow: Leveraging Agentic {AI} for Science Automation.
+\newblock \emph{arXiv preprint arXiv:2604.21910}, 2026.
+
+\bibitem[Benjamini and Hochberg(1995)]{benjamini1995controlling}
+Y.~Benjamini and Y.~Hochberg.
+\newblock Controlling the false discovery rate: a practical and powerful approach to multiple testing.
+\newblock \emph{Journal of the Royal Statistical Society: Series B (Methodological)}, 57(1):289--300, 1995.
+\newblock \doi{10.1111/j.2517-6161.1995.tb02031.x}.
+
+\bibitem[Bottomly et~al.(2011)]{bottomly2011evaluating}
+D.~Bottomly, N.~A.~R.~Walter, J.~E.~Hunter, P.~Darakjian, S.~Kawane, K.~J.~Buck, R.~P.~Searles, M.~Mooney, S.~K.~McWeeney, and R.~Hitzemann.
+\newblock Evaluating gene expression in {C57BL/6J} and {DBA/2J} mouse striatum using {RNA-Seq} and microarrays.
+\newblock \emph{PLOS ONE}, 6(3):e17820, 2011.
+\newblock \doi{10.1371/journal.pone.0017820}.
+
+\bibitem[Brooks et~al.(2011)]{brooks2011pasilla}
+A.~N.~Brooks, L.~Yang, M.~O.~Duff, K.~D.~Hansen, J.~W.~Park, S.~Dudoit, S.~E.~Brenner, and B.~R.~Graveley.
+\newblock Conservation of an {RNA} regulatory map between {Drosophila} and mammals.
+\newblock \emph{Genome Research}, 21(2):193--202, 2011.
+\newblock \doi{10.1101/gr.108662.110}.
+
+\bibitem[Chen et~al.(2009)]{chen2009metamorphic}
+T.~Y.~Chen, J.~W.~K.~Ho, H.~Liu, and X.~Xie.
+\newblock An innovative approach for testing bioinformatics programs using metamorphic testing.
+\newblock \emph{BMC Bioinformatics}, 10:24, 2009.
+\newblock \doi{10.1186/1471-2105-10-24}.
+
+\bibitem[Chen et~al.(2018)]{chen2018metamorphic}
+T.~Y.~Chen, F.-C.~Kuo, H.~Liu, P.-L.~Poon, D.~Towey, T.~H.~Tse, and Z.~Q.~Zhou.
+\newblock Metamorphic testing: A review of challenges and opportunities.
+\newblock \emph{ACM Computing Surveys}, 51(1):4:1--4:27, 2018.
+\newblock \doi{10.1145/3143561}.
+
+\bibitem[Di Tommaso et~al.(2017)]{ditommaso2017nextflow}
+P.~Di Tommaso, M.~Chatzou, E.~W.~Floden, P.~P.~Barja, E.~Palumbo, and C.~Notredame.
+\newblock {Nextflow} enables reproducible computational workflows.
+\newblock \emph{Nature Biotechnology}, 35(4):316--319, 2017.
+\newblock \doi{10.1038/nbt.3820}.
+
+\bibitem[El Yadouni and Li(2026)]{elyadouni2026tracecompiler}
+S.~El Yadouni and G.~Li.
+\newblock {TraceCompiler}: Skill-Guided Mining and Compilation of {LLM} Agent Traces into Mostly Deterministic Workflows.
+\newblock \emph{arXiv preprint arXiv:2608.02680}, 2026.
+
+\bibitem[Ewels et~al.(2016)]{ewels2016multiqc}
+P.~Ewels, M.~Magnusson, S.~Lundin, and M.~K{\"a}ller.
+\newblock {MultiQC}: summarize analysis results for multiple tools and samples in a single report.
+\newblock \emph{Bioinformatics}, 32(19):3047--3048, 2016.
+\newblock \doi{10.1093/bioinformatics/btw354}.
+
+\bibitem[Ewels et~al.(2020)]{ewels2020nfcore}
+P.~A.~Ewels, A.~Peltzer, S.~Fillinger, H.~Patel, J.~Alneberg, A.~Wilm, M.~U.~Garcia, P.~Di Tommaso, and S.~Nahnsen.
+\newblock The {nf-core} framework for community-curated bioinformatics pipelines.
+\newblock \emph{Nature Biotechnology}, 38(3):276--278, 2020.
+\newblock \doi{10.1038/s41587-020-0439-x}.
+
+\bibitem[Garc{\'i}a-Carrasco et~al.(2026)]{garciacarrasco2026compiling}
+J.~Garc{\'i}a-Carrasco, J.~Sanchis, S.~Garc{\'i}a-Ponsoda, A.~Mat{\'e}, and J.~Trujillo.
+\newblock Compiling Agent Traces into Typed Workflows for Cheaper and Faster Execution of Recurring Tasks.
+\newblock \emph{arXiv preprint arXiv:2611.36322}, 2026.
+
+\bibitem[Haglund et~al.(2012)]{haglund2012parathyroid}
+F.~Haglund, R.~Ma, M.~Huss, L.~Sulaiman, M.~Lu, I.-L.~Nilsson, A.~H{\"o}{\"o}g, C.~C.~Juhlin, J.~Hartman, and C.~Larsson.
+\newblock Evidence of a functional estrogen receptor in parathyroid adenomas.
+\newblock \emph{Journal of Clinical Endocrinology \& Metabolism}, 97(12):4631--4639, 2012.
+\newblock \doi{10.1210/jc.2012-2484}.
+
+\bibitem[He et~al.(2026)]{he2026veriobench}
+Z.~He, X.~Piao, L.~Zhu, and Z.~Chen.
+\newblock Making Scientific Decisions Explicit in Agent-Driven Bioinformatics.
+\newblock \emph{arXiv preprint arXiv:2612.03627}, 2026.
+
+\bibitem[Hejblum et~al.(2024)]{hejblum2024neglecting}
+B.~P.~Hejblum, K.~Ba, R.~Thi{\'e}baut, and D.~Agniel.
+\newblock Neglecting the impact of normalization in semi-synthetic {RNA-seq} data simulations generates artificial false positives.
+\newblock \emph{Genome Biology}, 25:281, 2024.
+\newblock \doi{10.1186/s13059-024-03231-9}.
+
+\bibitem[Himes et~al.(2014)]{himes2014airway}
+B.~E.~Himes, X.~Jiang, P.~Wagner, R.~Hu, Q.~Wang, B.~Klanderman, R.~M.~Whitaker, Q.~Duan, J.~Lasky-Su, C.~Nikolos, W.~Jester, M.~Johnson, R.~A.~Panettieri, K.~G.~Tantisira, S.~T.~Weiss, and Q.~Lu.
+\newblock {RNA-Seq} transcriptome profiling identifies {CRISPLD2} as a glucocorticoid responsive gene that modulates cytokine function in airway smooth muscle cells.
+\newblock \emph{PLOS ONE}, 9(6):e99625, 2014.
+\newblock \doi{10.1371/journal.pone.0099625}.
+
+\bibitem[Leek et~al.(2010)]{leek2010batch}
+J.~T.~Leek, R.~B.~Scharpf, H.~C.~Bravo, D.~Simcha, B.~Langmead, W.~E.~Johnson, D.~Geman, K.~Baggerly, and R.~A.~Irizarry.
+\newblock Tackling the widespread and critical impact of batch effects in high-throughput data.
+\newblock \emph{Nature Reviews Genetics}, 11(10):733--739, 2010.
+\newblock \doi{10.1038/nrg2825}.
+
+\bibitem[Leong et~al.(2014)]{leong2014fission}
+H.~S.~Leong, K.~Dawson, C.~Wirth, Y.~Li, Y.~Connolly, D.~L.~Smith, C.~R.~M.~Wilkinson, and C.~J.~Miller.
+\newblock A global non-coding {RNA} system modulates fission yeast protein levels in response to stress.
+\newblock \emph{Nature Communications}, 5:3947, 2014.
+\newblock \doi{10.1038/ncomms4947}.
+
+\bibitem[Li et~al.(2022)]{li2022exaggerated}
+Y.~Li, X.~Ge, F.~Peng, W.~Li, and J.~J.~Li.
+\newblock Exaggerated false positives by popular differential expression methods when analyzing human population samples.
+\newblock \emph{Genome Biology}, 23(1):79, 2022.
+\newblock \doi{10.1186/s13059-022-02648-4}.
+
+\bibitem[Li et~al.(2026)]{li2026correction}
+Y.~Li, X.~Ge, F.~Peng, W.~Li, and J.~J.~Li.
+\newblock Author Correction: Exaggerated false positives by popular differential expression methods when analyzing human population samples.
+\newblock \emph{Genome Biology}, 27:384, 2026.
+\newblock \doi{10.1186/s13059-026-04348-9}.
+
+\bibitem[Li(2026)]{li2026preact}
+B.~Li.
+\newblock {PreAct}: Computer-Using Agents that Get Faster on Repeated Tasks.
+\newblock \emph{arXiv preprint arXiv:2606.17929}, 2026.
+
+\bibitem[Love et~al.(2014)]{love2014deseq2}
+M.~I.~Love, W.~Huber, and S.~Anders.
+\newblock Moderated estimation of fold change and dispersion for {RNA-seq} data with {DESeq2}.
+\newblock \emph{Genome Biology}, 15(12):550, 2014.
+\newblock \doi{10.1186/s13059-014-0550-8}.
+
+\bibitem[Malik(2026)]{malik2026progressive}
+A.~Malik.
+\newblock Progressive Crystallization: Turning Agent Exploration into Deterministic, Lower-Cost Workflows in Production.
+\newblock \emph{arXiv preprint arXiv:2607.07052}, 2026.
+
+\bibitem[Mitchener et~al.(2025)]{bixbench2025}
+L.~Mitchener, J.~M.~Laurent, B.~Tenmann, S.~Narayanan, G.~P.~Wellawatte, A.~White, L.~Sani, and S.~G.~Rodriques.
+\newblock {BixBench}: A Comprehensive Benchmark for {LLM}-based Agents in Computational Biology.
+\newblock \emph{arXiv preprint arXiv:2503.00096}, 2025.
+
+\bibitem[M{\"o}lder et~al.(2021)]{molder2021snakemake}
+F.~M{\"o}lder, K.~P.~Jablonski, B.~Letcher, M.~B.~Hall, C.~H.~Tomkins-Tinch, V.~Sochat, J.~Forster, S.~Lee, S.~O.~Twardziok, A.~Kanitz, A.~Wilm, M.~Holtgrewe, S.~Rahmann, S.~Nahnsen, and J.~K{\"o}ster.
+\newblock Sustainable data analysis with {Snakemake}.
+\newblock \emph{F1000Research}, 10:33, 2021.
+\newblock \doi{10.12688/f1000research.29032.2}.
+
+\bibitem[Pickrell et~al.(2010)]{pickrell2010understanding}
+J.~K.~Pickrell, J.~C.~Marioni, A.~A.~Pai, J.~F.~Degner, B.~E.~Engelhardt, E.~Nkadori, J.-B.~Veyrieras, M.~Stephens, Y.~Gilad, and J.~K.~Pritchard.
+\newblock Understanding mechanisms underlying human gene expression variation with {RNA} sequencing.
+\newblock \emph{Nature}, 464(7289):768--772, 2010.
+\newblock \doi{10.1038/nature08872}.
+
+\bibitem[Rapaport et~al.(2013)]{rapaport2013comprehensive}
+F.~Rapaport, R.~Khanin, Y.~Liang, M.~Pirun, A.~Krek, P.~Zumbo, C.~E.~Mason, N.~D.~Socci, and D.~Betel.
+\newblock Comprehensive evaluation of differential gene expression analysis methods for {RNA-seq} data.
+\newblock \emph{Genome Biology}, 14(9):R95, 2013.
+\newblock \doi{10.1186/gb-2013-14-9-r95}.
+
+\bibitem[Risso et~al.(2014)]{risso2014ruvseq}
+D.~Risso, J.~Ngai, T.~P.~Speed, and S.~Dudoit.
+\newblock Normalization of {RNA-seq} data using factor analysis of control genes or samples.
+\newblock \emph{Nature Biotechnology}, 32(9):896--902, 2014.
+\newblock \doi{10.1038/nbt.2931}.
+
+\bibitem[Ritchie et~al.(2015)]{ritchie2015limma}
+M.~E.~Ritchie, B.~Phipson, D.~Wu, Y.~Hu, C.~W.~Law, W.~Shi, and G.~K.~Smyth.
+\newblock {limma} powers differential expression analyses for {RNA}-sequencing and microarray studies.
+\newblock \emph{Nucleic Acids Research}, 43(7):e47, 2015.
+\newblock \doi{10.1093/nar/gkv007}.
+
+\bibitem[Robinson et~al.(2010)]{robinson2010edger}
+M.~D.~Robinson, D.~J.~McCarthy, and G.~K.~Smyth.
+\newblock {edgeR}: a {Bioconductor} package for differential expression analysis of digital gene expression data.
+\newblock \emph{Bioinformatics}, 26(1):139--140, 2010.
+\newblock \doi{10.1093/bioinformatics/btp616}.
+
+\bibitem[SEQC/MAQC-III Consortium(2014)]{seqc2014comprehensive}
+SEQC/MAQC-III Consortium.
+\newblock A comprehensive assessment of {RNA-seq} accuracy, reproducibility and information content by the {Sequencing Quality Control Consortium}.
+\newblock \emph{Nature Biotechnology}, 32(9):903--914, 2014.
+\newblock \doi{10.1038/nbt.2957}.
+
+\bibitem[Sheridan et~al.(2015)]{sheridan2015gse63310}
+J.~M.~Sheridan, M.~E.~Ritchie, S.~A.~Best, K.~Jiang, T.~J.~Beck, F.~Vaillant, K.~Liu, R.~A.~Dickins, G.~K.~Smyth, G.~J.~Lindeman, and J.~E.~Visvader.
+\newblock A pooled {shRNA} screen for regulators of primary mammary stem and progenitor cells identifies roles for {Asap1} and {Prox1}.
+\newblock \emph{BMC Cancer}, 15:221, 2015.
+\newblock \doi{10.1186/s12885-015-1187-z}.
+
+\bibitem[Squair et~al.(2021)]{squair2021confronting}
+J.~W.~Squair, M.~Gautier, C.~Kathe, M.~A.~Anderson, N.~D.~James, T.~H.~Hutson, R.~Hudelle, T.~Qaiser, K.~J.~E.~Matson, Q.~Barraud, A.~J.~Levine, G.~La Manno, M.~A.~Skinnider, and G.~Courtine.
+\newblock Confronting false discoveries in single-cell differential expression.
+\newblock \emph{Nature Communications}, 12(1):5692, 2021.
+\newblock \doi{10.1038/s41467-021-25960-2}.
+
+\bibitem[Vu et~al.(2026)]{vu2026sana}
+A.~D.~Vu, C.~Tsigkanos, and T.~Kehrer.
+\newblock {SANA}: Contract Generation for Scientific Data Analysis Workflows.
+\newblock \emph{SSRN Electronic Journal}, Abstract ID 6250418, 2026.
+
+\bibitem[Wei et~al.(2026)]{wei2026evoharness}
+T.~Wei, Z.~Shi, M.~Lin, B.~He, Z.~Liu, Y.~Sang, Y.~Bei, X.~Ning, J.~Zou, T.-W.~Li, X.~Lin, Y.~Zhao, C.~Wang, B.~Dumoulin, D.~Wang, J.~He, and H.~Lu.
+\newblock {Evo-Harness}: Context-to-Harness Skill Compilation for Self-Evolving Agents.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, arXiv:2608.15071, 2026.
+
+\bibitem[Xia et~al.(2026)]{xia2026rrsi}
+P.~Xia, R.~Han, Z.~Wang, Y.~Chen, Y.~Zhuang, Y.~Lee, C.~Huang, H.~Yu, Z.~CuiZhu, Y.~Ming, H.~Yao, B.~Gokturk, T.~Pfister, and C.-Y.~Lee.
+\newblock {RRSI}: Regularized Recursive Self-Improvement of Agent Harnesses.
+\newblock \emph{arXiv preprint arXiv:2609.24972}, 2026.
+
+\bibitem[Zimmerman et~al.(2021)]{zimmerman2021practical}
+K.~D.~Zimmerman, M.~A.~Espeland, and C.~D.~Langefeld.
+\newblock A practical solution to pseudoreplication bias in single-cell studies.
+\newblock \emph{Nature Communications}, 12(1):738, 2021.
+\newblock \doi{10.1038/s41467-021-21038-1}.
+
+\end{thebibliography}

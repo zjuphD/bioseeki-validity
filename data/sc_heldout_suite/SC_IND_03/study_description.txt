@@ -1,0 +1,1 @@
+Single-cell RNA-seq cohort of 6 independent human subjects (3 control, 3 stimulated) across 3 PBMC cell types (`cell_type`). Column `indiv_id` identifies each independent biological donor/patient. Perform donor-level pseudobulk differential expression in B_cell comparing stimulated vs control.

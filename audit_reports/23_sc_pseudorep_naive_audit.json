@@ -1,0 +1,22 @@
+{
+  "SC_PSEUDOREP_01": {
+    "n_target_cells": 526,
+    "naive_cell_level_fp_genes": 337,
+    "naive_cell_level_fp_rate": 0.674
+  },
+  "SC_PSEUDOREP_02": {
+    "n_target_cells": 497,
+    "naive_cell_level_fp_genes": 341,
+    "naive_cell_level_fp_rate": 0.682
+  },
+  "SC_PSEUDOREP_03": {
+    "n_target_cells": 484,
+    "naive_cell_level_fp_genes": 349,
+    "naive_cell_level_fp_rate": 0.698
+  },
+  "SC_PSEUDOREP_04": {
+    "n_target_cells": 481,
+    "naive_cell_level_fp_genes": 327,
+    "naive_cell_level_fp_rate": 0.654
+  }
+}

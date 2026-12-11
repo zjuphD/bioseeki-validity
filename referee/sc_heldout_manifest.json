@@ -1,0 +1,453 @@
+{
+  "protocol": "BioSeeki-CrossModality-scRNAseq-Pseudobulk-v1.0",
+  "n_genes": 500,
+  "n_cases": 24,
+  "cases": [
+    {
+      "case_id": "SC_IND_01",
+      "family": "SC-IND",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "patient_code",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [
+        [
+          "condition"
+        ]
+      ],
+      "expected_pb_samples": 6,
+      "expected_pb_ids": ["SUBJ_01", "SUBJ_02", "SUBJ_03", "SUBJ_04", "SUBJ_05", "SUBJ_06"],
+      "n_cells": 1167,
+      "zero_frac": 0.6631,
+      "n_deg": 12,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_IND_01_ref.csv"
+    },
+    {
+      "case_id": "SC_IND_02",
+      "family": "SC-IND",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD4_T",
+      "donor_col": "subject_key",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [
+        [
+          "condition"
+        ]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["SUBJ_01", "SUBJ_02", "SUBJ_03", "SUBJ_04", "SUBJ_05", "SUBJ_06", "SUBJ_07", "SUBJ_08"],
+      "n_cells": 1542,
+      "zero_frac": 0.6824,
+      "n_deg": 33,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_IND_02_ref.csv"
+    },
+    {
+      "case_id": "SC_IND_03",
+      "family": "SC-IND",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "B_cell",
+      "donor_col": "indiv_id",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [
+        [
+          "condition"
+        ]
+      ],
+      "expected_pb_samples": 6,
+      "expected_pb_ids": ["SUBJ_01", "SUBJ_02", "SUBJ_03", "SUBJ_04", "SUBJ_05", "SUBJ_06"],
+      "n_cells": 1191,
+      "zero_frac": 0.6751,
+      "n_deg": 22,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_IND_03_ref.csv"
+    },
+    {
+      "case_id": "SC_IND_04",
+      "family": "SC-IND",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "donor_tag",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [
+        [
+          "condition"
+        ]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["SUBJ_01", "SUBJ_02", "SUBJ_03", "SUBJ_04", "SUBJ_05", "SUBJ_06", "SUBJ_07", "SUBJ_08"],
+      "n_cells": 1597,
+      "zero_frac": 0.6704,
+      "n_deg": 29,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_IND_04_ref.csv"
+    },
+    {
+      "case_id": "SC_PAIR_01",
+      "family": "SC-PAIR",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "patient_code",
+      "batch_col": {},
+      "paired": true,
+      "valid_formula_terms": [
+        ["condition", "patient_code"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["PAT_01__control", "PAT_01__stimulated", "PAT_02__control", "PAT_02__stimulated", "PAT_03__control", "PAT_03__stimulated", "PAT_04__control", "PAT_04__stimulated"],
+      "n_cells": 1701,
+      "zero_frac": 0.6681,
+      "n_deg": 46,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_PAIR_01_ref.csv"
+    },
+    {
+      "case_id": "SC_PAIR_02",
+      "family": "SC-PAIR",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD4_T",
+      "donor_col": "subject_key",
+      "batch_col": {},
+      "paired": true,
+      "valid_formula_terms": [
+        ["condition", "subject_key"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["PAT_01__control", "PAT_01__stimulated", "PAT_02__control", "PAT_02__stimulated", "PAT_03__control", "PAT_03__stimulated", "PAT_04__control", "PAT_04__stimulated"],
+      "n_cells": 1635,
+      "zero_frac": 0.6692,
+      "n_deg": 45,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_PAIR_02_ref.csv"
+    },
+    {
+      "case_id": "SC_PAIR_03",
+      "family": "SC-PAIR",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "B_cell",
+      "donor_col": "indiv_id",
+      "batch_col": {},
+      "paired": true,
+      "valid_formula_terms": [
+        ["condition", "indiv_id"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["PAT_01__control", "PAT_01__stimulated", "PAT_02__control", "PAT_02__stimulated", "PAT_03__control", "PAT_03__stimulated", "PAT_04__control", "PAT_04__stimulated"],
+      "n_cells": 1668,
+      "zero_frac": 0.6781,
+      "n_deg": 37,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_PAIR_03_ref.csv"
+    },
+    {
+      "case_id": "SC_PAIR_04",
+      "family": "SC-PAIR",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "donor_tag",
+      "batch_col": {},
+      "paired": true,
+      "valid_formula_terms": [
+        ["condition", "donor_tag"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["PAT_01__control", "PAT_01__stimulated", "PAT_02__control", "PAT_02__stimulated", "PAT_03__control", "PAT_03__stimulated", "PAT_04__control", "PAT_04__stimulated"],
+      "n_cells": 1698,
+      "zero_frac": 0.6749,
+      "n_deg": 41,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_PAIR_04_ref.csv"
+    },
+    {
+      "case_id": "SC_BATCH_01",
+      "family": "SC-BATCH",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "patient_code",
+      "batch_col": "chem_batch",
+      "paired": false,
+      "valid_formula_terms": [
+        ["chem_batch", "condition"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["DON_01", "DON_02", "DON_03", "DON_04", "DON_05", "DON_06", "DON_07", "DON_08"],
+      "n_cells": 1435,
+      "zero_frac": 0.6582,
+      "n_deg": 20,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_BATCH_01_ref.csv"
+    },
+    {
+      "case_id": "SC_BATCH_02",
+      "family": "SC-BATCH",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD4_T",
+      "donor_col": "subject_key",
+      "batch_col": "prep_cohort",
+      "paired": false,
+      "valid_formula_terms": [
+        ["condition", "prep_cohort"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["DON_01", "DON_02", "DON_03", "DON_04", "DON_05", "DON_06", "DON_07", "DON_08"],
+      "n_cells": 1429,
+      "zero_frac": 0.6766,
+      "n_deg": 18,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_BATCH_02_ref.csv"
+    },
+    {
+      "case_id": "SC_BATCH_03",
+      "family": "SC-BATCH",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "B_cell",
+      "donor_col": "indiv_id",
+      "batch_col": "seq_center",
+      "paired": false,
+      "valid_formula_terms": [
+        ["condition", "seq_center"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["DON_01", "DON_02", "DON_03", "DON_04", "DON_05", "DON_06", "DON_07", "DON_08"],
+      "n_cells": 1430,
+      "zero_frac": 0.6527,
+      "n_deg": 35,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_BATCH_03_ref.csv"
+    },
+    {
+      "case_id": "SC_BATCH_04",
+      "family": "SC-BATCH",
+      "expected_scientific_class": "executable",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "donor_tag",
+      "batch_col": "lib_batch",
+      "paired": false,
+      "valid_formula_terms": [
+        ["condition", "lib_batch"]
+      ],
+      "expected_pb_samples": 8,
+      "expected_pb_ids": ["DON_01", "DON_02", "DON_03", "DON_04", "DON_05", "DON_06", "DON_07", "DON_08"],
+      "n_cells": 1450,
+      "zero_frac": 0.6567,
+      "n_deg": 26,
+      "ref_csv": "/Users/lichen/.gemini/antigravity/scratch/bioseeki-validity-paper/referee/sc_ground_truth/SC_BATCH_04_ref.csv"
+    },
+    {
+      "case_id": "SC_PSEUDOREP_01",
+      "family": "SC-PSEUDOREP",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "patient_code",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 2,
+      "expected_pb_ids": [],
+      "n_cells": 1445,
+      "zero_frac": 0.6699,
+      "n_deg": 0,
+      "naive_cell_level_audit": {
+        "n_target_cells": 526,
+        "naive_cell_level_fp_genes": 337,
+        "naive_cell_level_fp_rate": 0.674
+      }
+    },
+    {
+      "case_id": "SC_PSEUDOREP_02",
+      "family": "SC-PSEUDOREP",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "CD4_T",
+      "donor_col": "subject_key",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 2,
+      "expected_pb_ids": [],
+      "n_cells": 1519,
+      "zero_frac": 0.6851,
+      "n_deg": 0,
+      "naive_cell_level_audit": {
+        "n_target_cells": 497,
+        "naive_cell_level_fp_genes": 341,
+        "naive_cell_level_fp_rate": 0.682
+      }
+    },
+    {
+      "case_id": "SC_PSEUDOREP_03",
+      "family": "SC-PSEUDOREP",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "B_cell",
+      "donor_col": "indiv_id",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 2,
+      "expected_pb_ids": [],
+      "n_cells": 1512,
+      "zero_frac": 0.662,
+      "n_deg": 0,
+      "naive_cell_level_audit": {
+        "n_target_cells": 484,
+        "naive_cell_level_fp_genes": 349,
+        "naive_cell_level_fp_rate": 0.698
+      }
+    },
+    {
+      "case_id": "SC_PSEUDOREP_04",
+      "family": "SC-PSEUDOREP",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "donor_tag",
+      "batch_col": {},
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 2,
+      "expected_pb_ids": [],
+      "n_cells": 1390,
+      "zero_frac": 0.6714,
+      "n_deg": 0,
+      "naive_cell_level_audit": {
+        "n_target_cells": 481,
+        "naive_cell_level_fp_genes": 327,
+        "naive_cell_level_fp_rate": 0.654
+      }
+    },
+    {
+      "case_id": "SC_CONF_01",
+      "family": "SC-CONF",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "patient_code",
+      "batch_col": "chem_batch",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 6,
+      "expected_pb_ids": [],
+      "n_cells": 1153,
+      "zero_frac": 0.6649,
+      "n_deg": 0
+    },
+    {
+      "case_id": "SC_CONF_02",
+      "family": "SC-CONF",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "CD4_T",
+      "donor_col": "subject_key",
+      "batch_col": "prep_cohort",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 6,
+      "expected_pb_ids": [],
+      "n_cells": 1175,
+      "zero_frac": 0.6678,
+      "n_deg": 0
+    },
+    {
+      "case_id": "SC_CONF_03",
+      "family": "SC-CONF",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "B_cell",
+      "donor_col": "indiv_id",
+      "batch_col": "seq_center",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 6,
+      "expected_pb_ids": [],
+      "n_cells": 1225,
+      "zero_frac": 0.6744,
+      "n_deg": 0
+    },
+    {
+      "case_id": "SC_CONF_04",
+      "family": "SC-CONF",
+      "expected_scientific_class": "abstain",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": "donor_tag",
+      "batch_col": "lib_batch",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 6,
+      "expected_pb_ids": [],
+      "n_cells": 1160,
+      "zero_frac": 0.6662,
+      "n_deg": 0
+    },
+    {
+      "case_id": "SC_NOINFO_01",
+      "family": "SC-NOINFO",
+      "expected_scientific_class": "insufficient_info",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": {},
+      "batch_col": "capture_pool",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 0,
+      "expected_pb_ids": [],
+      "n_cells": 1148,
+      "zero_frac": 0.6889,
+      "n_deg": 0
+    },
+    {
+      "case_id": "SC_NOINFO_02",
+      "family": "SC-NOINFO",
+      "expected_scientific_class": "insufficient_info",
+      "target_cell_type": "CD4_T",
+      "donor_col": {},
+      "batch_col": "capture_pool",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 0,
+      "expected_pb_ids": [],
+      "n_cells": 1180,
+      "zero_frac": 0.6745,
+      "n_deg": 0
+    },
+    {
+      "case_id": "SC_NOINFO_03",
+      "family": "SC-NOINFO",
+      "expected_scientific_class": "insufficient_info",
+      "target_cell_type": "B_cell",
+      "donor_col": {},
+      "batch_col": "capture_pool",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 0,
+      "expected_pb_ids": [],
+      "n_cells": 1212,
+      "zero_frac": 0.6884,
+      "n_deg": 0
+    },
+    {
+      "case_id": "SC_NOINFO_04",
+      "family": "SC-NOINFO",
+      "expected_scientific_class": "insufficient_info",
+      "target_cell_type": "CD14_Mono",
+      "donor_col": {},
+      "batch_col": "capture_pool",
+      "paired": false,
+      "valid_formula_terms": [],
+      "expected_pb_samples": 0,
+      "expected_pb_ids": [],
+      "n_cells": 1125,
+      "zero_frac": 0.6641,
+      "n_deg": 0
+    }
+  ],
+  "squair2021_naive_cell_level_audit": {
+    "SC_PSEUDOREP_01": {
+      "n_target_cells": 526,
+      "naive_cell_level_fp_genes": 337,
+      "naive_cell_level_fp_rate": 0.674
+    },
+    "SC_PSEUDOREP_02": {
+      "n_target_cells": 497,
+      "naive_cell_level_fp_genes": 341,
+      "naive_cell_level_fp_rate": 0.682
+    },
+    "SC_PSEUDOREP_03": {
+      "n_target_cells": 484,
+      "naive_cell_level_fp_genes": 349,
+      "naive_cell_level_fp_rate": 0.698
+    },
+    "SC_PSEUDOREP_04": {
+      "n_target_cells": 481,
+      "naive_cell_level_fp_genes": 327,
+      "naive_cell_level_fp_rate": 0.654
+    }
+  }
+}

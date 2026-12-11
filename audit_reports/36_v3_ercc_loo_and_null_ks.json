@@ -1,0 +1,280 @@
+{
+  "ercc_loo_audit": {
+    "prefilter_rule": "rowSums(counts >= 10) >= 5 (retains 64/92 ERCC92 transcripts and 17,983 total features)",
+    "loo_15vs1_subgroup_b": {
+      "n_heldout_controls": 16,
+      "false_positives_padj_lt_005": 0,
+      "specificity_n_over_N": "16/16",
+      "specificity_pct": 100.0,
+      "specificity_ci95": [
+        79.4,
+        100.0
+      ],
+      "raw_p_lt_005_count": 0,
+      "mean_heldout_log2fc": 0.0263,
+      "mae_heldout_log2fc": 0.117,
+      "max_abs_heldout_log2fc": 0.4354,
+      "within_025_n": 14,
+      "rows": [
+        {
+          "heldout_id": "ERCC-00009",
+          "baseMean": "10184.6958620352",
+          "log2FoldChange": "0.00290302428280244",
+          "lfcSE": "0.0981526901466386",
+          "pvalue": "0.976404716044177",
+          "padj": "0.978259132329816"
+        },
+        {
+          "heldout_id": "ERCC-00025",
+          "baseMean": "517.735474808219",
+          "log2FoldChange": "0.0942053686403564",
+          "lfcSE": "0.105596176412617",
+          "pvalue": "0.372324008871573",
+          "padj": "0.393393770827593"
+        },
+        {
+          "heldout_id": "ERCC-00031",
+          "baseMean": "23.1918818821604",
+          "log2FoldChange": "0.0512461332701278",
+          "lfcSE": "0.310084754782741",
+          "pvalue": "0.868735466157112",
+          "padj": "0.877097155041097"
+        },
+        {
+          "heldout_id": "ERCC-00034",
+          "baseMean": "218.866855516201",
+          "log2FoldChange": "-0.161214032222984",
+          "lfcSE": "0.135186968184543",
+          "pvalue": "0.23305489467927",
+          "padj": "0.251495666476805"
+        },
+        {
+          "heldout_id": "ERCC-00035",
+          "baseMean": "968.516290599805",
+          "log2FoldChange": "-0.0551333977054229",
+          "lfcSE": "0.0923795713681448",
+          "pvalue": "0.550631741857905",
+          "padj": "0.57117294911634"
+        },
+        {
+          "heldout_id": "ERCC-00042",
+          "baseMean": "6648.54098417881",
+          "log2FoldChange": "-0.0302517414109911",
+          "lfcSE": "0.0993845209103672",
+          "pvalue": "0.760830117885633",
+          "padj": "0.775136472996702"
+        },
+        {
+          "heldout_id": "ERCC-00051",
+          "baseMean": "142.317730445612",
+          "log2FoldChange": "-0.00839778636156353",
+          "lfcSE": "0.1503657326613",
+          "pvalue": "0.955462043536727",
+          "padj": "0.958508940449184"
+        },
+        {
+          "heldout_id": "ERCC-00053",
+          "baseMean": "289.100220013279",
+          "log2FoldChange": "0.126002795231786",
+          "lfcSE": "0.138459696826874",
+          "pvalue": "0.362805480086046",
+          "padj": "0.383617278937816"
+        },
+        {
+          "heldout_id": "ERCC-00060",
+          "baseMean": "3751.29387272282",
+          "log2FoldChange": "0.0978215190967918",
+          "lfcSE": "0.100453172615709",
+          "pvalue": "0.330154767441324",
+          "padj": "0.35031211939065"
+        },
+        {
+          "heldout_id": "ERCC-00067",
+          "baseMean": "15.9704508744691",
+          "log2FoldChange": "0.297672626404544",
+          "lfcSE": "0.388886750050134",
+          "pvalue": "0.444004756373556",
+          "padj": "0.465031784544006"
+        },
+        {
+          "heldout_id": "ERCC-00073",
+          "baseMean": "12.6526460101592",
+          "log2FoldChange": "0.435445790558694",
+          "lfcSE": "0.395169347240551",
+          "pvalue": "0.27049559083829",
+          "padj": "0.289370752839888"
+        },
+        {
+          "heldout_id": "ERCC-00096",
+          "baseMean": "113355.800403892",
+          "log2FoldChange": "-0.104891158425583",
+          "lfcSE": "0.0795624394908686",
+          "pvalue": "0.187386441685871",
+          "padj": "0.203819263244351"
+        },
+        {
+          "heldout_id": "ERCC-00126",
+          "baseMean": "17.8515470313609",
+          "log2FoldChange": "-0.135347718338393",
+          "lfcSE": "0.361479442227483",
+          "pvalue": "0.708086544714585",
+          "padj": "0.724691792339695"
+        },
+        {
+          "heldout_id": "ERCC-00148",
+          "baseMean": "167.375186179111",
+          "log2FoldChange": "-0.00609954622284304",
+          "lfcSE": "0.147495906361398",
+          "pvalue": "0.967013681320492",
+          "padj": "0.969554186799646"
+        },
+        {
+          "heldout_id": "ERCC-00150",
+          "baseMean": "9.61174644083918",
+          "log2FoldChange": "-0.2242599534594",
+          "lfcSE": "0.499856863560895",
+          "pvalue": "0.65368535449258",
+          "padj": "0.672044145327759"
+        },
+        {
+          "heldout_id": "ERCC-00171",
+          "baseMean": "47381.5972267759",
+          "log2FoldChange": "0.0410245792072126",
+          "lfcSE": "0.11856462355059",
+          "pvalue": "0.729334985168779",
+          "padj": "0.745163901679705"
+        }
+      ]
+    },
+    "strict_calibration_endpoints": {
+      "joint_endogenous_ercc_frozen": {
+        "n_detected": 64,
+        "within_025_n": 3,
+        "within_025_pct": 4.7,
+        "within_050_n": 13,
+        "within_050_pct": 20.3,
+        "by_subgroup": {
+          "A": {
+            "n": 15,
+            "mae": 0.647,
+            "mean_signed_err": -0.647,
+            "within_025_n": 1,
+            "within_025_pct": 6.7
+          },
+          "B": {
+            "n": 16,
+            "mae": 0.5341,
+            "mean_signed_err": -0.5341,
+            "within_025_n": 1,
+            "within_025_pct": 6.2
+          },
+          "C": {
+            "n": 16,
+            "mae": 0.5356,
+            "mean_signed_err": -0.5356,
+            "within_025_n": 1,
+            "within_025_pct": 6.2
+          },
+          "D": {
+            "n": 17,
+            "mae": 0.5862,
+            "mean_signed_err": -0.5862,
+            "within_025_n": 0,
+            "within_025_pct": 0.0
+          }
+        }
+      },
+      "ercc_1to1_control_norm": {
+        "n_detected": 64,
+        "within_025_n": 57,
+        "within_025_pct": 89.1,
+        "within_050_n": 63,
+        "within_050_pct": 98.4,
+        "by_subgroup": {
+          "A": {
+            "n": 15,
+            "mae": 0.1681,
+            "mean_signed_err": -0.0811,
+            "within_025_n": 13,
+            "within_025_pct": 86.7
+          },
+          "B": {
+            "n": 16,
+            "mae": 0.1108,
+            "mean_signed_err": 0.0262,
+            "within_025_n": 14,
+            "within_025_pct": 87.5
+          },
+          "C": {
+            "n": 16,
+            "mae": 0.0856,
+            "mean_signed_err": 0.0201,
+            "within_025_n": 15,
+            "within_025_pct": 93.8
+          },
+          "D": {
+            "n": 17,
+            "mae": 0.0938,
+            "mean_signed_err": -0.0259,
+            "within_025_n": 15,
+            "within_025_pct": 88.2
+          }
+        }
+      }
+    }
+  },
+  "null_raw_p_ks_audit": {
+    "generator_class": "Pure parametric Negative Binomial (rnbinom) without semi-synthetic count-matrix permutation; identical base_means and dispersion vector drawn per gene before independent group sampling",
+    "seeds_audited": "10001..10050 (50 shared seeds per setting)",
+    "settings": [
+      {
+        "setting": "n4v4_Wald",
+        "n_seeds": "50",
+        "n_pvals": "98626",
+        "ks_stat": "0.00715",
+        "ks_p": "8.32127647955412e-05",
+        "frac_lt_005": "0.0562",
+        "frac_lt_001": "0.01359",
+        "frac_lt_0001": "0.00197",
+        "mean_p": "0.49674",
+        "median_p": "0.49594"
+      },
+      {
+        "setting": "n4v4_LRT",
+        "n_seeds": "50",
+        "n_pvals": "98626",
+        "ks_stat": "0.00681",
+        "ks_p": "0.000213495940565599",
+        "frac_lt_005": "0.05588",
+        "frac_lt_001": "0.01339",
+        "frac_lt_0001": "0.00195",
+        "mean_p": "0.49672",
+        "median_p": "0.49599"
+      },
+      {
+        "setting": "n6v6_Wald",
+        "n_seeds": "50",
+        "n_pvals": "98996",
+        "ks_stat": "0.00999",
+        "ks_p": "5.21949072411255e-09",
+        "frac_lt_005": "0.0583",
+        "frac_lt_001": "0.01353",
+        "frac_lt_0001": "0.00231",
+        "mean_p": "0.49522",
+        "median_p": "0.49582"
+      },
+      {
+        "setting": "n10v10_Wald",
+        "n_seeds": "50",
+        "n_pvals": "99290",
+        "ks_stat": "0.00792",
+        "ks_p": "7.72464607706978e-06",
+        "frac_lt_005": "0.05669",
+        "frac_lt_001": "0.01355",
+        "frac_lt_0001": "0.0018",
+        "mean_p": "0.49504",
+        "median_p": "0.4944"
+      }
+    ]
+  }
+}

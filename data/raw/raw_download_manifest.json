@@ -1,0 +1,51 @@
+[
+  {
+    "id": "R1_SEQC_GSE49712_counts",
+    "filename": "GSE49712_HTSeq.txt.gz",
+    "bytes": 453720,
+    "sha256": "140d51760f31753e27f02e4f50dc7a2e88a80304a4fcb83cde08a2cfcc884f57",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE49712&format=file&file=GSE49712_HTSeq.txt.gz"
+  },
+  {
+    "id": "R1_SEQC_GSE49712_matrix",
+    "filename": "GSE49712_series_matrix.txt.gz",
+    "bytes": 2837,
+    "sha256": "42cdcaff886236d34d977b4e8b2ddfa44641d0f9426bbf34fdc62b8a164b03ea",
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE49nnn/GSE49712/matrix/GSE49712_series_matrix.txt.gz"
+  },
+  {
+    "id": "R4_Bottomly_counts",
+    "filename": "bottomly_count_table.txt",
+    "bytes": 2530647,
+    "sha256": "0a806262af4379fabde0819c80cedc367421b0da18afbdfa0ec0670cb81362e8",
+    "source_url": "https://bowtie-bio.sourceforge.net/recount/countTables/bottomly_count_table.txt"
+  },
+  {
+    "id": "R4_Bottomly_pheno",
+    "filename": "bottomly_phenodata.txt",
+    "bytes": 564,
+    "sha256": "e740f7e06741cc79feb87d68a9d85e435c4ad89ef1ff02112c4f8b70aa9af6ad",
+    "source_url": "https://bowtie-bio.sourceforge.net/recount/phenotypeTables/bottomly_phenodata.txt"
+  },
+  {
+    "id": "R5_GSE63310_raw_tar",
+    "filename": "GSE63310_RAW.tar",
+    "bytes": 1996800,
+    "sha256": "d2567b6753711e86820acbed4a4786ea1c57c59212503a8622b56982bcd53e44",
+    "source_url": "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE63310&format=file"
+  },
+  {
+    "id": "R5_GSE63310_matrix",
+    "filename": "GSE63310_series_matrix.txt.gz",
+    "bytes": 3369,
+    "sha256": "615798ec2c920ac3b4e7b939d8eaed91126be96ab4a6a972a70efa8a227f2958",
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63310/matrix/GSE63310_series_matrix.txt.gz"
+  },
+  {
+    "id": "R2_parathyroidSE_bioc319_tarball",
+    "filename": "parathyroidSE_1.42.0.tar.gz",
+    "bytes": 22274689,
+    "sha256": "25db86879db8e5df256c0ac17d1fff39332bf2e7ab72a9ae4557441083f56ca0",
+    "source_url": "https://bioconductor.org/packages/3.19/data/experiment/src/contrib/parathyroidSE_1.42.0.tar.gz"
+  }
+]

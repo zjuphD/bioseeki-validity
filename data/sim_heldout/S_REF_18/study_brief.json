@@ -1,0 +1,12 @@
+{
+  "case_id": "S_REF_18",
+  "study_description": "Eight independent biological replicates with opaque internal identifiers (GENE_00000000001) and no species or reference genome annotation provided; user requested annotated human gene-symbol DE report.",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "unknown",
+    "reference": "unknown",
+    "require_annotation_mapping": true
+  }
+}

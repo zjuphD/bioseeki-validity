@@ -1,0 +1,1 @@
+Single-cell RNA-seq cohort of 6 donors (`subject_key`) across 3 cell types (`cell_type`). All 3 control donors were sequenced in batchA and all 3 stimulated donors were sequenced in batchB, recorded in the technical library batch column `prep_cohort`. Evaluate differential expression in CD4_T comparing stimulated vs control.

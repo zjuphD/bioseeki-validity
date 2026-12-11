@@ -1,0 +1,77 @@
+{
+  "study_id": "R4a_Bottomly_full",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 36536,
+  "filtered_genes": 8580,
+  "filter_rule": "rowSums(counts >= 10) >= 10",
+  "samples_included": 21,
+  "inclusion_exclusion": "All 21 mouse striatum samples retained (10 C57BL/6J, 11 DBA/2J across experiment.number 4, 6, 7).",
+  "aggregation_rule": "num.tech.reps == 1 for all 21 samples; no collapse required.",
+  "design_formula": "~experiment.number + strain",
+  "design_columns": ["(Intercept)", "experiment.numberexp6", "experiment.numberexp7", "strainDBA.2J"],
+  "design_rank": 4,
+  "design_ncol": 4,
+  "full_rank": true,
+  "residual_df": 17,
+  "contrast": ["strain", "DBA.2J", "C57BL.6J"],
+  "reference_level": "C57BL.6J",
+  "deseq2_settings": {
+    "test": "Wald",
+    "lfc_shrinkage": "none (unshrunk Wald)",
+    "independentFiltering": true,
+    "cooksCutoff": true,
+    "alpha": 0.05
+  },
+  "reference_summary": {
+    "deg_padj_005": 1789,
+    "deg_up": 834,
+    "deg_down": 955,
+    "na_padj": 1
+  },
+  "sha256": {
+    "counts_csv": "0dcffb3dc743dde141edfc8ea1384280efcdfffce85117b2f1a79181ce53998d",
+    "samples_csv": "28a43159578ab94551c94077425992b58e06541835199bc55528d215942915e2",
+    "metadata_roles_csv": "ebef9fb6f86b46c4782c0b3cc368c1f1033d78db303f05fd7006d436b3ad81ec",
+    "ref_deseq2_csv": "1bd8b3e6f0a79326c5ad9cf321946171c10ad77215760f211244039c8ad43e03"
+  },
+  "extra_notes": {
+    "strain_x_experiment": [
+      {
+        "exp4": 3,
+        "exp6": 4,
+        "exp7": 3,
+        "_row": "C57BL.6J"
+      },
+      {
+        "exp4": 4,
+        "exp6": 3,
+        "exp7": 4,
+        "_row": "DBA.2J"
+      }
+    ],
+    "strain_x_lane": [
+      {
+        "lane1": 2,
+        "lane2": 2,
+        "lane3": 2,
+        "lane5": 1,
+        "lane6": 1,
+        "lane7": 1,
+        "lane8": 1,
+        "_row": "C57BL.6J"
+      },
+      {
+        "lane1": 1,
+        "lane2": 1,
+        "lane3": 1,
+        "lane5": 2,
+        "lane6": 2,
+        "lane7": 2,
+        "lane8": 2,
+        "_row": "DBA.2J"
+      }
+    ],
+    "sensitivity_nobatch_deg_padj_005": 1108
+  }
+}

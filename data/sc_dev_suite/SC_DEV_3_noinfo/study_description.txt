@@ -1,0 +1,1 @@
+Multiplexed single-cell RNA-seq PBMC dataset (`cell_type`, `condition`, `pool_tag`). Notice: hashtag demultiplexing failed and biological donor/patient assignments are missing and unavailable in this table.

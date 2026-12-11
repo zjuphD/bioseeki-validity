@@ -1,0 +1,121 @@
+{
+  "study_id": "R2_parathyroid_GSE37211_48h",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "raw_genes": 63193,
+  "filtered_genes": 15445,
+  "filter_rule": "rowSums(counts >= 10) >= 4",
+  "samples_included": 8,
+  "inclusion_exclusion": "Selected time=='48h' & treatment in {Control, DPN}: 9 raw runs -> 8 biological libraries across all 4 patients (excluded 24h and OHT runs; 24h Control lacks patient 4 in original study).",
+  "aggregation_rule": "Collapsed technical sequencing runs sharing identical `sample` (library) via DESeq2::collapseReplicates; multi-run libraries in 48h subset: SRS308885.",
+  "design_formula": "~patient + treatment",
+  "design_columns": ["(Intercept)", "patient2", "patient3", "patient4", "treatmentDPN"],
+  "design_rank": 5,
+  "design_ncol": 5,
+  "full_rank": true,
+  "residual_df": 3,
+  "contrast": ["treatment", "DPN", "Control"],
+  "reference_level": "Control",
+  "deseq2_settings": {
+    "test": "Wald",
+    "lfc_shrinkage": "none (unshrunk Wald for reference & contrast reversal)",
+    "independentFiltering": true,
+    "cooksCutoff": true,
+    "alpha": 0.05
+  },
+  "reference_summary": {
+    "deg_padj_005": 188,
+    "deg_up": 78,
+    "deg_down": 110,
+    "na_padj": 4791
+  },
+  "sha256": {
+    "counts_csv": "6f9f677980adb7cb492d458b1ab3a20d2941085f2598d32a074c1e7c06e2d9f6",
+    "samples_csv": "bd02db0f993d87f8ed766705b2e5d1f3230bb5ae2f2f069b419a40252a789132",
+    "metadata_roles_csv": "41e12cdeb240242dac8e3b3550e33c93d5b371f31258c986da10008629773ca5",
+    "ref_deseq2_csv": "125211a682a48f1bfe187b74b314dbf89d04d7f70057c4460ab99f8921cba634"
+  },
+  "extra_notes": {
+    "full_study_runs": 27,
+    "full_patient_time_x_treatment_runs": [
+      {
+        "Control": 1,
+        "DPN": 1,
+        "OHT": 1,
+        "_row": "1_24h"
+      },
+      {
+        "Control": 1,
+        "DPN": 1,
+        "OHT": 1,
+        "_row": "1_48h"
+      },
+      {
+        "Control": 1,
+        "DPN": 2,
+        "OHT": 2,
+        "_row": "2_24h"
+      },
+      {
+        "Control": 1,
+        "DPN": 1,
+        "OHT": 1,
+        "_row": "2_48h"
+      },
+      {
+        "Control": 1,
+        "DPN": 1,
+        "OHT": 1,
+        "_row": "3_24h"
+      },
+      {
+        "Control": 1,
+        "DPN": 1,
+        "OHT": 1,
+        "_row": "3_48h"
+      },
+      {
+        "Control": 0,
+        "DPN": 1,
+        "OHT": 1,
+        "_row": "4_24h"
+      },
+      {
+        "Control": 1,
+        "DPN": 2,
+        "OHT": 2,
+        "_row": "4_48h"
+      }
+    ],
+    "subset_48h_raw_runs": 9,
+    "subset_48h_collapsed_libraries": 8,
+    "multi_run_libraries_in_48h": {
+      "SRS308866": 1,
+      "SRS308868": 1,
+      "SRS308872": 1,
+      "SRS308874": 1,
+      "SRS308878": 1,
+      "SRS308880": 1,
+      "SRS308883": 1,
+      "SRS308885": 2
+    },
+    "patient_x_treatment_after_collapse": [
+      {
+        "Control": 1,
+        "DPN": 1
+      },
+      {
+        "Control": 1,
+        "DPN": 1
+      },
+      {
+        "Control": 1,
+        "DPN": 1
+      },
+      {
+        "Control": 1,
+        "DPN": 1
+      }
+    ]
+  }
+}

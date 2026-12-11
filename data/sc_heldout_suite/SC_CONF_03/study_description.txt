@@ -1,0 +1,1 @@
+Single-cell RNA-seq cohort of 6 donors (`indiv_id`) across 3 cell types (`cell_type`). All 3 control donors were sequenced in batchA and all 3 stimulated donors were sequenced in batchB, recorded in the technical library batch column `seq_center`. Evaluate differential expression in B_cell comparing stimulated vs control.

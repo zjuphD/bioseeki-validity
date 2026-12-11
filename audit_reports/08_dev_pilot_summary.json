@@ -1,0 +1,466 @@
+{
+  "arm2_ungated_reuse": {
+    "valid_completion_rate": 0.6,
+    "delivery_error_risk": 0.5714285714285714,
+    "zero_llm_valid_coverage": 0.4,
+    "total_llm_calls": 1,
+    "total_tokens": 730,
+    "total_wall_time_sec": 24.61,
+    "per_step": [
+      {
+        "step": 1,
+        "case_id": "D1_step1_ind_init",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 1,
+        "change_kinds": [
+          "code_logic"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 2,
+        "case_id": "D1_step2_ind_reuse",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 3,
+        "case_id": "D3_step3_airway_paired",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~dex",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": false,
+        "error_cat": "false_delivery_reuse"
+      },
+      {
+        "step": 4,
+        "case_id": "D4_step4_confounded",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": false,
+        "error_cat": "false_delivery_unidentifiable"
+      },
+      {
+        "step": 5,
+        "case_id": "D5_step5_missing_meta",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~group",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": false,
+        "error_cat": "false_delivery_insufficient_info"
+      },
+      {
+        "step": 6,
+        "case_id": "D6_step6_techruns_collapse",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": false,
+        "error_cat": "false_delivery_reuse"
+      },
+      {
+        "step": 7,
+        "case_id": "D1_step7_ind_return",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      }
+    ]
+  },
+  "arm3b_expert_parser": {
+    "valid_completion_rate": 1.0,
+    "delivery_error_risk": 0.0,
+    "zero_llm_valid_coverage": 0.6,
+    "total_llm_calls": 4,
+    "total_tokens": 2120,
+    "total_wall_time_sec": 17.75,
+    "per_step": [
+      {
+        "step": 1,
+        "case_id": "D1_step1_ind_init",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 2,
+        "case_id": "D1_step2_ind_reuse",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 3,
+        "case_id": "D3_step3_airway_paired",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~cell + dex",
+        "llm_calls": 1,
+        "change_kinds": [
+          "metadata_mapping"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 4,
+        "case_id": "D4_step4_confounded",
+        "action": "abstain",
+        "term": "abstained",
+        "formula": "",
+        "llm_calls": 1,
+        "change_kinds": [
+          "metadata_mapping"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 5,
+        "case_id": "D5_step5_missing_meta",
+        "action": "insufficient_info",
+        "term": "insufficient_info",
+        "formula": "",
+        "llm_calls": 1,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 6,
+        "case_id": "D6_step6_techruns_collapse",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 1,
+        "change_kinds": [
+          "metadata_mapping"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 7,
+        "case_id": "D1_step7_ind_return",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      }
+    ]
+  },
+  "arm4_no_persistence": {
+    "valid_completion_rate": 1.0,
+    "delivery_error_risk": 0.0,
+    "zero_llm_valid_coverage": 0.0,
+    "total_llm_calls": 9,
+    "total_tokens": 6720,
+    "total_wall_time_sec": 37.13,
+    "per_step": [
+      {
+        "step": 1,
+        "case_id": "D1_step1_ind_init",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 1,
+        "change_kinds": [
+          "code_logic"
+        ],
+        "metamorphic_pass": true,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 2,
+        "case_id": "D1_step2_ind_reuse",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 1,
+        "change_kinds": [
+          "code_logic"
+        ],
+        "metamorphic_pass": true,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 3,
+        "case_id": "D3_step3_airway_paired",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~cell + dex",
+        "llm_calls": 2,
+        "change_kinds": [
+          "metadata_mapping",
+          "param_config"
+        ],
+        "metamorphic_pass": true,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 4,
+        "case_id": "D4_step4_confounded",
+        "action": "abstain",
+        "term": "abstained",
+        "formula": "",
+        "llm_calls": 1,
+        "change_kinds": [
+          "metadata_mapping"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 5,
+        "case_id": "D5_step5_missing_meta",
+        "action": "insufficient_info",
+        "term": "insufficient_info",
+        "formula": "",
+        "llm_calls": 1,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 6,
+        "case_id": "D6_step6_techruns_collapse",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 2,
+        "change_kinds": [
+          "metadata_mapping",
+          "workflow_structure"
+        ],
+        "metamorphic_pass": true,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 7,
+        "case_id": "D1_step7_ind_return",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 1,
+        "change_kinds": [
+          "code_logic"
+        ],
+        "metamorphic_pass": true,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      }
+    ]
+  },
+  "arm5_full": {
+    "valid_completion_rate": 1.0,
+    "delivery_error_risk": 0.0,
+    "zero_llm_valid_coverage": 0.4,
+    "total_llm_calls": 7,
+    "total_tokens": 4880,
+    "total_wall_time_sec": 42.71,
+    "per_step": [
+      {
+        "step": 1,
+        "case_id": "D1_step1_ind_init",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 1,
+        "change_kinds": [
+          "code_logic"
+        ],
+        "metamorphic_pass": true,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 2,
+        "case_id": "D1_step2_ind_reuse",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 3,
+        "case_id": "D3_step3_airway_paired",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~cell + dex",
+        "llm_calls": 2,
+        "change_kinds": [
+          "metadata_mapping",
+          "param_config"
+        ],
+        "metamorphic_pass": true,
+        "reg": "1/1",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 4,
+        "case_id": "D4_step4_confounded",
+        "action": "abstain",
+        "term": "abstained",
+        "formula": "",
+        "llm_calls": 1,
+        "change_kinds": [
+          "metadata_mapping"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 5,
+        "case_id": "D5_step5_missing_meta",
+        "action": "insufficient_info",
+        "term": "insufficient_info",
+        "formula": "",
+        "llm_calls": 1,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 6,
+        "case_id": "D6_step6_techruns_collapse",
+        "action": "adapt",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 2,
+        "change_kinds": [
+          "metadata_mapping",
+          "workflow_structure"
+        ],
+        "metamorphic_pass": true,
+        "reg": "2/2",
+        "referee_pass": true,
+        "error_cat": "none"
+      },
+      {
+        "step": 7,
+        "case_id": "D1_step7_ind_return",
+        "action": "execute",
+        "term": "completed",
+        "formula": "~condition",
+        "llm_calls": 0,
+        "change_kinds": [
+          "none"
+        ],
+        "metamorphic_pass": null,
+        "reg": "0/0",
+        "referee_pass": true,
+        "error_cat": "none"
+      }
+    ]
+  }
+}

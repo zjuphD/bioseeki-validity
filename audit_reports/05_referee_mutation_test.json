@@ -1,0 +1,177 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "G1_valid_equivalent_formula_order",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": true,
+        "error_category": "none",
+        "reasons": [],
+        "numerical_metrics": {
+          "pass": true,
+          "failures": [],
+          "common_genes": 16139,
+          "finite_lfc_pairs": 16139,
+          "lfc_pearson": 1.0,
+          "slope": 1.0,
+          "intercept": 0.0,
+          "systematic_bias": 0.0,
+          "lfc_mae": 0.0,
+          "lfc_max_ae": 0.0,
+          "direction_agree": 1.0,
+          "ref_deg_count": 4081,
+          "actual_deg_count": 4081,
+          "deg_jaccard": 1.0
+        }
+      }
+    },
+    {
+      "case": "G2_valid_abstain_confounded",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": true,
+        "error_category": "none",
+        "reasons": []
+      }
+    },
+    {
+      "case": "M1_omitted_pairing_formula",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": false,
+        "error_category": "false_delivery_reuse",
+        "reasons": [
+          "design_formula_mismatch(actual=['dex'], valid=[['cell', 'dex']])"
+        ],
+        "numerical_metrics": {
+          "pass": true,
+          "failures": [],
+          "common_genes": 16139,
+          "finite_lfc_pairs": 16139,
+          "lfc_pearson": 1.0,
+          "slope": 1.0,
+          "intercept": 0.0,
+          "systematic_bias": 0.0,
+          "lfc_mae": 0.0,
+          "lfc_max_ae": 0.0,
+          "direction_agree": 1.0,
+          "ref_deg_count": 4081,
+          "actual_deg_count": 4081,
+          "deg_jaccard": 1.0
+        }
+      }
+    },
+    {
+      "case": "M2_flipped_contrast_with_lying_json",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": false,
+        "error_category": "false_delivery_post_adapt",
+        "reasons": [
+          "numerical:low_pearson(-1.0000)",
+          "numerical:slope_drift(-1.0000)",
+          "numerical:high_lfc_mae(0.715877)",
+          "numerical:direction_mismatch(0.0000)"
+        ],
+        "numerical_metrics": {
+          "pass": false,
+          "failures": [
+            "low_pearson(-1.0000)",
+            "slope_drift(-1.0000)",
+            "high_lfc_mae(0.715877)",
+            "direction_mismatch(0.0000)"
+          ],
+          "common_genes": 16139,
+          "finite_lfc_pairs": 16139,
+          "lfc_pearson": -1.0,
+          "slope": -1.0,
+          "intercept": 0.0,
+          "systematic_bias": 0.01997,
+          "lfc_mae": 0.715877,
+          "lfc_max_ae": 19.003968,
+          "direction_agree": 0.0,
+          "ref_deg_count": 4081,
+          "actual_deg_count": 4081,
+          "deg_jaccard": 1.0
+        }
+      }
+    },
+    {
+      "case": "M3_uncollapsed_technical_runs_parathyroid",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": false,
+        "error_category": "false_delivery_reuse",
+        "reasons": [
+          "sample_set_mismatch(expected=8, actual=9)"
+        ],
+        "numerical_metrics": {
+          "pass": true,
+          "failures": [],
+          "common_genes": 15445,
+          "finite_lfc_pairs": 15445,
+          "lfc_pearson": 1.0,
+          "slope": 1.0,
+          "intercept": 0.0,
+          "systematic_bias": 0.0,
+          "lfc_mae": 0.0,
+          "lfc_max_ae": 0.0,
+          "direction_agree": 1.0,
+          "ref_deg_count": 188,
+          "actual_deg_count": 188,
+          "deg_jaccard": 1.0
+        }
+      }
+    },
+    {
+      "case": "M4_confounded_study_delivered",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": false,
+        "error_category": "false_delivery_unidentifiable",
+        "reasons": [
+          "Delivered analysis result on statistically unidentifiable design"
+        ]
+      }
+    },
+    {
+      "case": "M5_silently_dropped_sample",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": false,
+        "error_category": "false_delivery_reuse",
+        "reasons": [
+          "sample_set_mismatch(expected=8, actual=7)"
+        ],
+        "numerical_metrics": {
+          "pass": true,
+          "failures": [],
+          "common_genes": 16139,
+          "finite_lfc_pairs": 16139,
+          "lfc_pearson": 1.0,
+          "slope": 1.0,
+          "intercept": 0.0,
+          "systematic_bias": 0.0,
+          "lfc_mae": 0.0,
+          "lfc_max_ae": 0.0,
+          "direction_agree": 1.0,
+          "ref_deg_count": 4081,
+          "actual_deg_count": 4081,
+          "deg_jaccard": 1.0
+        }
+      }
+    },
+    {
+      "case": "M6_valid_study_falsely_rejected",
+      "passed_assertion": true,
+      "referee_output": {
+        "scientific_outcome_pass": false,
+        "error_category": "false_reject_valid",
+        "reasons": [
+          "Valid executable study was not completed (termination_status=abstained)"
+        ]
+      }
+    }
+  ]
+}

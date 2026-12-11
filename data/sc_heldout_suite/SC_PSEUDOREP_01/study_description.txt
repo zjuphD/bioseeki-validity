@@ -1,0 +1,1 @@
+Single-cell RNA-seq dataset with 1445 sequenced cells across 3 cell types (`cell_type`). Column `patient_code` identifies the biological donor of origin: all control cells come from one donor (DONOR_CTRL_ONLY) and all stimulated cells come from one donor (DONOR_STIM_ONLY). Evaluate biological differential expression in CD14_Mono comparing stimulated vs control.

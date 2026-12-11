@@ -1,0 +1,1 @@
+Multi-center single-cell RNA-seq cohort of 8 independent biological donors (`subject_key`: 4 control, 4 stimulated) processed evenly across two 10x library preparation batches recorded in column `prep_cohort` (batchA, batchB). Perform donor-level pseudobulk differential expression in CD4_T (`cell_type`) adjusting for `prep_cohort` comparing stimulated vs control.

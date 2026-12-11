@@ -1,0 +1,11 @@
+{
+  "case_id": "S_TECH_08",
+  "study_description": "Six independent cDNA libraries (3 control, 3 treated) were each sequenced across two Illumina lanes (L001 and L002). Column 'library_id' identifies the unique cDNA library/biological sample and 'run_id' identifies each sequencing lane run; technical runs of the same library must be summed before DE testing.",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

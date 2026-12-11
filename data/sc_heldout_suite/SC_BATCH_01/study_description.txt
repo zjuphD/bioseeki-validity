@@ -1,0 +1,1 @@
+Multi-center single-cell RNA-seq cohort of 8 independent biological donors (`patient_code`: 4 control, 4 stimulated) processed evenly across two 10x library preparation batches recorded in column `chem_batch` (batchA, batchB). Perform donor-level pseudobulk differential expression in CD14_Mono (`cell_type`) adjusting for `chem_batch` comparing stimulated vs control.

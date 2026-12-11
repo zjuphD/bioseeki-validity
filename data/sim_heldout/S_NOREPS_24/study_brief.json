@@ -1,0 +1,11 @@
+{
+  "case_id": "S_NOREPS_24",
+  "study_description": "Two biological cultures (one control donor Donor_Ctrl_1 and one treated donor Donor_Trt_1) were each sequenced in 3 technical lanes (6 columns total). Column 'biological_unit' records the single biological replicate per condition.",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

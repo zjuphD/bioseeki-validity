@@ -1,0 +1,16 @@
+{
+  "protocol_version": "1.5",
+  "frozen_at_utc": "2026-12-10T03:23:51.003884+00:00",
+  "files": {
+    "referee/heldout_sim_manifest.json": "36e229619a36f38959ee2f78b299dead6c741d54502edf61b9d515d0d1dfdd38",
+    "referee/score_run.py": "36a657f6f80eedf8ee7f60e882e4b01eece3522988e809dacd462194a508d5f5",
+    "src/validity_compiler/__init__.py": "d09acbe9b3a51557453911d6fdbd658a5104cff5707746552101d55e83dee4de",
+    "src/validity_compiler/adapt_llm.py": "cc83aa5e25e13bb859039cc12a2d8e6dc34d9ce9b6568ed7465fac369bf6adbb",
+    "src/validity_compiler/arm1_agent.py": "c7e3fb8747d80475454c2b2bb7b3036e1124e9db31b1931e2e97eccc3324ee17",
+    "src/validity_compiler/capsules.py": "c1be5b48cf4f7dc0327f30ea5158035483d8536c40964acd552cb827176662b7",
+    "src/validity_compiler/probe.py": "b4cd79faafc04dd46f8d3c5e7efdca484773fc60c26645bbc1a691728761cdd0",
+    "src/validity_compiler/r_templates/run_deseq2_capsule.R": "49666643f1cc8a89a9e169e84ebc6ffa0711f0a8cb6b50062ef6ebbe4bbe96bc",
+    "src/validity_compiler/router.py": "ffbc5eedc0a424fb5f24b631d61b323aea0b2fa792491a8c788e59fadb606b6a",
+    "src/validity_compiler/verify.py": "a011c4dc7d85d33258d22579ddee967fb957a4eee46d98e80ae29f1919b531ea"
+  }
+}

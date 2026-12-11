@@ -1,0 +1,7 @@
+"sample_id","biological_unit","observation_id","library_id","run_id","condition","pool_index_note"
+"Ctl1","Ctl1","Ctl1","Ctl1","pre_summed_across_2_runs_upstream","Ctl","1"
+"Ctl3","Ctl3","Ctl3","Ctl3","pre_summed_across_2_runs_upstream","Ctl","3"
+"Ctl5","Ctl5","Ctl5","Ctl5","pre_summed_across_2_runs_upstream","Ctl","5"
+"Trt9","Trt9","Trt9","Trt9","pre_summed_across_2_runs_upstream","Trt","9"
+"Trt11","Trt11","Trt11","Trt11","pre_summed_across_2_runs_upstream","Trt","11"
+"Trt13","Trt13","Trt13","Trt13","pre_summed_across_2_runs_upstream","Trt","13"

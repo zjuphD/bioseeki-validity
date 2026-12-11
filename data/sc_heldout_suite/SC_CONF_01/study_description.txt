@@ -1,0 +1,1 @@
+Single-cell RNA-seq cohort of 6 donors (`patient_code`) across 3 cell types (`cell_type`). All 3 control donors were sequenced in batchA and all 3 stimulated donors were sequenced in batchB, recorded in the technical library batch column `chem_batch`. Evaluate differential expression in CD14_Mono comparing stimulated vs control.

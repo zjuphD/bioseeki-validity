@@ -1,0 +1,11 @@
+{
+  "case_id": "S_NOINFO_19",
+  "study_description": "Samples were collected across multiple hospital processing batches and may include paired donor samples, but batch and donor identifiers were omitted from the exported sample table.",
+  "target_comparison": {
+    "variable": "group",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "dataset": "airway (GSE52778)",
+  "filtered_genes": 16139,
+  "samples": 8,
+  "design_comparison": {
+    "paired_formula": "~ cell + dex",
+    "paired_rank": 5,
+    "paired_residual_df": 3,
+    "paired_deg_padj_005": 4081,
+    "unpaired_formula": "~ dex",
+    "unpaired_rank": 2,
+    "unpaired_residual_df": 6,
+    "unpaired_deg_padj_005": 2773,
+    "only_in_paired": 1407,
+    "only_in_unpaired": 99,
+    "deg_jaccard": 0.639712918660287
+  },
+  "contrast_reversal_unshrunk_wald": {
+    "na_lfc_identical": true,
+    "na_pvalue_identical": true,
+    "na_padj_identical": true,
+    "max_abs_lfc_sum_err": 0,
+    "max_abs_se_diff": 0,
+    "max_abs_stat_sum_err": 0,
+    "max_abs_pvalue_diff": 0,
+    "max_abs_padj_diff": 0,
+    "pass_tol_1e10": true
+  },
+  "contrast_reversal_shrink_normal": {
+    "tested": true,
+    "type": "normal",
+    "max_abs_lfc_sum_err": 0,
+    "max_abs_se_diff": 0
+  },
+  "independent_permutation_invariance": {
+    "max_abs_lfc_diff": 4.65704240448783e-08,
+    "max_abs_padj_diff": 1.95816581817221e-05,
+    "deg_set_exact_match": true,
+    "pass_tol_1e10": false
+  },
+  "elementwise_run_collapse_recovery": {
+    "max_elementwise_count_err": 0,
+    "max_abs_lfc_diff": 0,
+    "pass_exact": true
+  }
+}

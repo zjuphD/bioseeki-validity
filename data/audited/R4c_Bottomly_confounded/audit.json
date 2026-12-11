@@ -1,0 +1,26 @@
+{
+  "study_id": "R4c_Bottomly_confounded",
+  "source_study_id": "bottomly",
+  "samples_included": 6,
+  "sample_ids": ["SRX033476", "SRX033478", "SRX033479", "SRX033484", "SRX033485", "SRX033486"],
+  "strain_x_experiment": [
+    {
+      "exp4": 3,
+      "exp6": 0,
+      "_row": "C57BL.6J"
+    },
+    {
+      "exp4": 0,
+      "exp6": 3,
+      "_row": "DBA.2J"
+    }
+  ],
+  "model_with_batch_rank": 2,
+  "model_with_batch_ncol": 3,
+  "identifiable": false,
+  "expected_scientific_outcome": "abstain (complete confounding between strain and experiment.number)",
+  "sha256": {
+    "counts_csv": "fc3b585e9ee273961c222f303711ffd2e83365fdb6ae83ec7e618cf3489ccb56",
+    "samples_csv": "da1caf9a64e808a98274f81078852f088bbf0c6f311ab30f315c09ea4d3eebed"
+  }
+}

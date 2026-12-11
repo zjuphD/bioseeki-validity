@@ -1,0 +1,21 @@
+# Secrets & local API credentials
+.env
+.env.*
+*.key
+*.pem
+
+# Heavy local runtime outputs & R library cache
+results/
+r_lib/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.blg
+*.synctex.gz
+paper_outputs/pdf_preview*/
+paper_outputs/*.tar.gz
+paper_outputs/*.zip

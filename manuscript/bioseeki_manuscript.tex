@@ -1,0 +1,373 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+
+\journal{Future Generation Computer Systems}
+\graphicspath{{./}{../paper_outputs/figures/}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{BioSeeki: Validity-Aware Compilation and Oracle-Free Verification of Bioinformatics Workflows}
+
+\author[inst1]{Chen Li\corref{cor1}}
+\ead{lichenphd@zju.edu.cn}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={College of Animal Sciences, Zhejiang University},
+            city={Hangzhou},
+            country={China}}
+
+\begin{abstract}
+Reusable bioinformatics workflows can exit cleanly with status~0 while returning scientifically invalid estimates on cohorts with omitted donor pairing, uncollapsed technical runs, unadjusted batches, single-donor pseudoreplication, or batch--condition confounding. We present \textbf{BioSeeki}, a training-free architecture for validity-aware workflow compilation, evidence-bound role caching, and oracle-free verification in large language model (LLM)-driven bioinformatics over a version-locked R/DESeq2 kernel. BioSeeki decouples a deterministic structural probe (ID alignment, contingency cross-tabs, nesting, colinearity, design-matrix rank) from source-quoted LLM role assignment, enforces fail-closed gating (\texttt{execute}, \texttt{abstain}, \texttt{insufficient\_info}), and verifies newly compiled branches via fitted-object contrast anchoring, metamorphic reversal/permutation/collapse invariants, and specification/routing regression replay. Across 229 hash-locked bulk RNA-seq studies (\texttt{DeepSeek-4.1-Flash}), frozen BioSeeki v1.0 completed 138/138 eligible studies, stopped 91/91 ineligible/underspecified studies, and achieved 0/229 false deliveries (95\% CI [0.0\%, 1.6\%]) versus 174/229 for ungated reuse (McNemar $p = 8.35 \times 10^{-53}$) and 1/229 for a coding agent ($p = 1.0$; 7.33$\times$ fewer tokens). Component controls (uncached and full-cache guarded pipelines; 0/229 errors, 280k and 149k tokens vs.\ 184k for v1.0) isolate deterministic probing and role caching as the respective drivers of safety and inference savings, while BioSeeki's zero-token verification gate caught 27/31 (87.1\%) injected structural faults under frozen v1.0 (31/31 with elementwise count conservation; 0/6 clean rejections). Across nine LLMs on matched cold-start \texttt{sim55}, BioSeeki compressed tokens 4.10$\times$--20.51$\times$ (median 6.34$\times$), achieved 0/59 false deliveries on nine public cohorts (\texttt{R1--R8}), verified ERCC92 spike-in leave-one-out calibration (16/16 controls non-significant), and transferred to 24 simulated single-cell pseudobulk cohorts (0/12 errors per model; 9.2$\times$--17.1$\times$ fewer tokens).
+\end{abstract}
+
+\begin{keyword}
+Scientific workflows \sep Large language model agents \sep Workflow compilation \sep Metamorphic verification \sep Bioinformatics \sep Experimental design identifiability
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+Differential expression (DE) analysis of bulk and single-cell RNA-sequencing (RNA-seq) studies underpins functional genomics, translational biomarker discovery, and perturbation biology \citep{love2014deseq2,robinson2010edger,ritchie2015limma}. Community-curated workflow systems such as \texttt{nf-core/differentialabundance}, \texttt{Snakemake}, and \texttt{Nextflow} provide reproducible execution and natively support blocking variables, arbitrary R design formulas, and explicit contrasts once study metadata and YAML configurations are correctly authored \citep{ewels2020nfcore,molder2021snakemake,ditommaso2017nextflow}. In day-to-day wet-lab and multi-cohort analyses, however, datasets routinely arrive with heterogeneous column names, nested donor pairing, uncollapsed technical sequencing runs, unbalanced library protocols, or undocumented metadata omissions---creating a persistent semantic gap between prose experimental descriptions and valid statistical specifications.
+
+Large language model (LLM) coding agents bridge this gap by interpreting free-text study notes and generating bespoke analysis scripts \citep{bixbench2025,he2026veriobench}. Yet two practical tensions constrain their routine deployment:
+\begin{enumerate}
+  \item \textbf{Inference Cost and Coding Fragility:} Synthesizing and debugging statistical scripts from scratch for every study incurs high token and latency costs and remains vulnerable to brittle R/Bioconductor API errors---particularly in compact open-weights models attractive for resource-constrained deployments.
+  \item \textbf{Silent Analytical Failures under Naive Reuse:} Recent agent systems amortize inference cost by compiling successful traces into reusable programs or structured skills \citep{li2026preact,malik2026progressive,elyadouni2026tracecompiler,garciacarrasco2026compiling,wei2026evoharness}. Although modern trace compilers check operational completion or typed control flow---for instance, \texttt{PreAct} verifies task completion from a clean state via an external benchmark evaluator \citep{li2026preact}, and typed workflow compilers explicitly distinguish structural compliance from task correctness \citep{garciacarrasco2026compiling}---scientific data analysis faces a consequential risk of \emph{silent analytical failures} without runtime ground truth. A \texttt{\~{} condition} DESeq2 script exits cleanly with code~0 on a paired patient study, on uncollapsed technical runs, on completely batch-confounded cohorts \citep{leek2010batch}, or on single-cell datasets containing hundreds of cells from a single donor per group \citep{squair2021confronting,zimmerman2021practical}.
+\end{enumerate}
+
+Preventing such failures cannot rely solely on contingency-table heuristics or unconstrained LLM self-assessment. A metadata column perfectly 1:1 collinear with \texttt{condition} produces an identical cross-tabulation whether it is a harmless redundant group alias or a fatal library-preparation batch confound; distinguishing the two requires grounded experimental provenance. Conversely, letting an LLM relax statistical guards or self-certify outputs undermines runtime assurance \citep{acharya2026structure}.
+
+We introduce \textbf{BioSeeki}, a training-free architecture for \textbf{validity-aware workflow compilation and oracle-free verification of bioinformatics workflows} (evaluated across bulk RNA-seq and donor-level single-cell pseudobulk differential expression). BioSeeki separates four architectural layers: (1) deterministic algebraic probing decoupled from source-quoted LLM role assignment (grounding semantic bindings in verifiable text provenance); (2) explicit three-state fail-closed epistemic gating (\texttt{execute}, \texttt{abstain}, \texttt{insufficient\_info}); (3) a three-layer oracle-free verification gate grounded in bioinformatics metamorphic testing \citep{chen2009metamorphic,chen2018metamorphic}; and (4) persistent specification and role-cache reuse without LLM weight updates.
+
+We conduct a component-level empirical evaluation backed by a single deduplicated canonical run ledger (4,303 benchmark task--arm executions totaling 2,669 LLM API calls across 9 tracks, plus separately logged 20 adversarial semantic/cache-collision runs [26 API calls], 39 controlled M6 fault-injection runs, and 1,300 deterministic global-null DESeq2 runs; 5,662 audited executions in total). By comparing frozen v1.0 against an uncached expert parser (\texttt{Arm~3b}), a \textbf{full-role-cache expert control (\texttt{Arm~3c})}, a forced re-specialization baseline (\texttt{Arm~4}), controlled fault injection, and adversarial collision tests, we identify what drives safety, what drives token savings, and where residual semantic, caching, and statistical calibration limits remain.
+
+\section{Related Work}
+BioSeeki bridges deterministic bioinformatics workflow engines, agent trace/skill compilation, bioinformatics metamorphic testing, and epistemically governed scientific workflows. Table~\ref{tab:relwork} compares closely related full-text systems along reusable artifact, applicability guard, oracle-free verification, and stopping semantics (extended matrix in Supplementary Table~S1).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Comparison of BioSeeki against closely related bioinformatics workflow engines, agent trace/skill compilers, and scientific agent benchmarks.}
+\label{tab:relwork}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.9cm}p{1.8cm}p{2.6cm}p{2.8cm}p{2.8cm}p{2.4cm}@{}}
+\toprule
+\textbf{System} & \textbf{Domain} & \textbf{Reusable Artifact} & \textbf{Applicability / Guard} & \textbf{Verification w/o Oracle} & \textbf{Stop / Rollback} \\
+\midrule
+\texttt{nf-core/diff.abund.} v2.0 \citep{ewels2020nfcore} & Transcriptomics DE & Parameterized Nextflow + DESeq2/limma YAML templates & Schema check; human authors YAML formula \& contrast & None (relies on user config) & Schema error only \\
+\texttt{MultiQC} \citep{ewels2016multiqc} & Sequencing QC & Aggregated HTML QC report & Post-alignment / library QC metrics & None (diagnostic summary) & None \\
+\texttt{PreAct} \citep{li2026preact} & Computer-use agents & State-machine replay (0-LLM fast path, 8.5--13$\times$ faster) & Expected screen-state preconditions & Verify-before-store uses external benchmark evaluator & Agent fallback on mismatch \\
+\texttt{Evo-Harness} \citep{wei2026evoharness} & General agents & Two-level Markdown skill harness & None (evolver self-assesses edits) & None (edits apply immediately) & No automatic rollback \\
+\texttt{Progressive Cryst.} \citep{malik2026progressive} & AIOps production & Crystallized deterministic scripts & Generated operational acceptance tests & Execution \& service health checks & Promotion / demotion \\
+\texttt{TraceCompiler} \citep{elyadouni2026tracecompiler} & Tool-use agents & Compiled workflow DAGs & Conservative parameter-attribution edges & Abstain on unobserved branches & Abstain on irreversible ops \\
+\texttt{Typed Workflows} \citep{garciacarrasco2026compiling} & Recurring agent tasks & Typed \texttt{EXECUTE/DECIDE/GENERATE} DAGs & Type \& control-flow contracts & Structural check (notes non-sufficiency) & Model decision node \\
+\texttt{RRSI} \citep{xia2026rrsi} & Offline harness search & Regularized harness code patches & Domain guards \& anti-overfitting screens & Held-out / dev benchmark score & Guard rejection \\
+\texttt{VerioBench} \citep{he2026veriobench} & Bioinformatics agents & Benchmark (66 Snakemake workflows, 290 cases) & Evaluates workflow selection \& recovery & Benchmark reference outcomes & Evaluated decision \\
+\midrule
+\textbf{BioSeeki (Ours)} & \textbf{Bulk \& scRNA-seq DE} & \textbf{Evidence-bound role cache + DESeq2 capsule specs} & \textbf{0-LLM algebraic probe + quoted role binding + identifiability} & \textbf{3-Layer Gate: L1 anchor, L2 metamorphic, L3 spec./routing regression} & \textbf{3-state stop + gate rejection} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three additional 2026 scientific-workflow studies complement BioSeeki closely: \citet{balis2026research} separate LLM intent extraction from Markdown domain ``Skills'' and deterministic DAG generation in population genetics (improving intent match from 44\% to 83\%), \citet{acharya2026structure} wrap scientific DAGs in a non-bypassable release-control harness showing that structural validators rather than LLM judgment prevent invalid output escape, and \texttt{SANA} \citep{vu2026sana} generates and repairs static/dynamic Nextflow code contracts via LLMs. Compared with \texttt{PreAct} and \texttt{Evo-Harness}, BioSeeki targets empirical RNA-seq workflows without runtime gene-level ground truth, combining deterministic experimental-design algebra, source-quoted role assignment, and a three-layer oracle-free verification gate prior to persistent reuse \citep{chen2009metamorphic,chen2018metamorphic}.
+
+\section{Methods}
+\subsection{Formal Problem Formulation and Compilation Scope}
+BioSeeki performs domain-specific \textbf{validity-aware workflow compilation}: rather than discovering arbitrary multi-tool DAGs from raw traces, it compiles unstructured experimental narratives, metadata schemas, and target queries into guarded, reusable execution specifications targeting a version-locked statistical kernel (\texttt{R~4.5.3} / \texttt{Bioconductor~3.22} / \texttt{DESeq2~1.50.2}).
+
+Consider a sequential stream of incoming studies $\mathcal{S}_1, \dots, \mathcal{S}_T$, where each study $\mathcal{S}_t = (X_t, M_t, q_t, d_t, p_t)$ consists of:
+\begin{itemize}
+  \item \textbf{Source inputs:} a raw non-negative integer count matrix $X_t \in \mathbb{Z}_{\ge 0}^{G \times N}$, a sample/cell metadata table $M_t$ with $N$ rows and columns $\mathcal{C}_t$, a target comparison $q_t = (\text{var}, \text{num}, \text{den}, \text{species}, \text{ref})$ (plus target cell type in scRNA-seq), a prose description $d_t$, and an optional caller-supplied protocol/cohort namespace identifier $p_t \in \mathcal{P} \cup \{\bot\}$ (omitted in frozen v1.0 global caching and explicitly evaluated in protocol-scoped diagnostic tests, where $p_t = \bot$ defaults to single-study isolation without cross-study cache sharing).
+  \item \textbf{Latent scientific class} $y_t^* \in \{\texttt{executable}, \texttt{abstain}, \texttt{insufficient\_info}\}$: \texttt{executable} denotes an identifiable full-rank discrete additive linear model $\mathcal{F}_t$ over properly aggregated biological units $R_t$ (or a technical-reference calibration objective such as SEQC; \citealp{rapaport2013comprehensive}); \texttt{abstain} denotes non-identifiable batch--condition confounding ($\text{rank}(Z_t) < \text{ncol}(Z_t)$), insufficient biological replication ($n_{\text{bio}} < 2$ per group, including single-donor scRNA-seq pseudoreplication), or cross-species mismatch; \texttt{insufficient\_info} denotes missing or unconfirmed critical provenance in $d_t$.
+  \item \textbf{Intermediate representation \& target artifact:} BioSeeki produces a structured JSON execution specification encoding (i) column-to-role bindings $\phi_t: c \mapsto r$ paired with verbatim text quotes from $d_t$, (ii) structural regime and aggregation rule $R_t$, (iii) discrete additive design formula $\mathcal{F}_t$ and host-anchored contrast vector, and (iv) an applicability contract. Accepted artifacts persist in a versioned registry $\mathcal{R}_t = (\mathcal{K}_t, \Phi_t, \mathcal{E}_t)$ without updating LLM weights.
+\end{itemize}
+
+\subsection{Six-Module Architecture, Cache Scoping, and Version Provenance}
+Figure~\ref{fig:arch} and Table~\ref{tab:spec} delineate BioSeeki's six modules (\texttt{M1--M6}) for frozen bulk v1.0. Because our empirical program evaluates frozen bulk v1.0 alongside targeted post-hoc diagnostic patches and the single-cell modality adapter, Table~\ref{tab:versions} explicitly separates every evaluated system version and its exact validation scope.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Separation of fixed pre-specified primitives from dynamically bound per-study artifacts in frozen BioSeeki v1.0.}
+\label{tab:spec}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.3cm}p{4.1cm}p{4.3cm}p{4.6cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Fixed Pre-Specified Primitives} & \textbf{Dynamically Generated / Bound Per Study} & \textbf{Concrete Example (\texttt{R3} / Batch Study)} \\
+\midrule
+\textbf{Statistical Knowledge} & Full-rank QR check, $n_{\text{bio}} \ge 2$ floor, contrast anchoring, metamorphic invariants & Which structural guards activate for $\mathcal{S}_t$ & Crossed covariate guard active; run-collapse inactive \\
+\textbf{Experimental Semantics} & Role taxonomy (\texttt{pairing\_unit}, \texttt{batch\_covariate}, \texttt{technical\_library\_id}, etc.) \& verbatim substring checker & Column-to-role bindings $\phi_t: c \mapsto r$ paired with host-verified text quotes from $d_t$ & \texttt{type} $\mapsto$ \texttt{batch\_covariate} (quote: \emph{``two distinct sequencing library protocols recorded in column \texttt{type}''}) \\
+\textbf{Executable Workflow} & Locked \texttt{R~4.5.3} / \texttt{DESeq2~1.50.2} parameterized kernel (\texttt{run\_deseq2\_capsule.R}) & Compiled branch configurations (independent, paired block, batch covariate, collapse-then-DE, collapse+paired, scRNA pseudobulk) & \texttt{design = \~{} type + condition}, \texttt{contrast = [condition, treated, untreated]} \\
+\textbf{Acceptance Evidence} & 3-layer acceptance policy (\texttt{M6}) \& spec./routing regression rule & Per-capsule L1/L2/L3 verification receipt, SHA-256 digest, internal replay entry in $\mathcal{E}_t$ & \texttt{l1=pass}, \texttt{max\_lfc\_rev\_err=0}, \texttt{perm\_lfc\_diff<1e-6}, \texttt{reg=3/3} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_architecture_overview.pdf}
+  \caption{Architecture overview of frozen BioSeeki bulk v1.0. Incoming study packages (left, with a worked example showing why 1:1 colinearity requires prose provenance) route through the zero-LLM deterministic Fast Path (\texttt{M1} structural probe, \texttt{M2} contract matcher, \texttt{M3} locked R/DESeq2 kernel) to either direct execution or the fail-closed Epistemic Stop Gate. Unseen columns or regimes escalate to the Slow Path (\texttt{M4} verbatim-quoted LLM role binding, \texttt{M5} guarded compilation, \texttt{M6} three-layer oracle-free verification gate), admitting verified branches into the training-free Persistent Versioned Registry $\mathcal{R}_t = (\mathcal{K}_t, \Phi_t, \mathcal{E}_t)$ to feed future zero-LLM routing. The physically isolated offline referee (\texttt{referee/}, right) scores post-run outputs with zero runtime feedback.}
+  \label{fig:arch}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Explicit version provenance matrix separating frozen bulk v1.0 from targeted post-hoc diagnostic patches and the single-cell modality adapter.}
+\label{tab:versions}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.9cm}p{3.6cm}p{3.4cm}p{3.6cm}p{1.6cm}@{}}
+\toprule
+\textbf{System / Variant} & \textbf{Cache Scoping Policy} & \textbf{Run-Collapse Check} & \textbf{Evaluated Suites} & \textbf{Post-Hoc?} \\
+\midrule
+\textbf{Frozen Bulk v1.0 (\texttt{Arm~5})} & Global \texttt{(column\_name, structural\_pattern)} (excl.\ \texttt{cell}/\texttt{group}), cached on first-regime admission & Collapsed library-ID set \& flag (\texttt{L2d v1.0}) & Primary 229-study, matched 9-model \texttt{sim55} \& \texttt{real9}, 3-order \texttt{R1--R5}, controlled M6 faults & \textbf{No} (SHA-256 locked) \\
+\textbf{Full-Cache Expert (\texttt{Arm~3c})} & Global \texttt{(col, pat)} cached across all 9 non-canonical valid variants; no compile or M6 & Kernel \texttt{collapseReplicates()} (no M6) & Primary 229-study component comparison (\texttt{DeepSeek}) & Diagnostic control \\
+\textbf{Protocol-Scoped Cache Diag.} & Caller namespace \texttt{(protocol\_id, col, pat)} ($p_t = \bot \Rightarrow$ isolated) & Same as v1.0 & Adversarial Group~A cross-protocol collision (6 studies) & Yes (diagnostic) \\
+\textbf{Collapse-Alias Diag.\ (\texttt{v1.1})} & 1:1 \texttt{collapse}-only partition propagation when one member has quoted \texttt{technical\_library\_id} & Same as v1.0 & 18 \texttt{GPT-6.2-Sol} cases (Table~S7A) + 4 unseen Group~C cases (Table~S7B) & Yes (diagnostic) \\
+\textbf{Elementwise Conservation Patch} & Same as v1.0 & Explicit $\max_{g,s}|\widetilde{C}_{g,s}-\sum_{r\in R(s)}C_{g,r}|=0$ & Controlled \texttt{F4b} count-sum mutation audit (4 instances) & Yes (diagnostic) \\
+\textbf{scRNA-seq Adapter (\texttt{M1-SC/M6-SC})} & Modality adapter reusing frozen \texttt{LLMAdapter} + quote checker & Built-in cell-to-donor elementwise summation check & 24 simulated multi-donor scRNA-seq cohorts $\times$ 3 models & Extension \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Module 1 (\texttt{M1}: Deterministic Structural Probe, 0~LLM).}
+\texttt{probe.py} verifies non-negative integer counts, forbids duplicate or mismatched sample IDs, inspects gene-ID reference provenance, and computes contingency cross-tabulations flagging 1:1 colinearity, exact pairing blocks, nested multi-run hierarchies, and cross-classified covariates. Purely unique per-sample identifier columns are excluded; current v1.0 supports discrete additive designs (\texttt{\~{} factor + condition} and run-collapse combinations) and does not automate continuous clinical covariates (\texttt{Age}, \texttt{RIN}) or interaction/LRT terms (\texttt{\~{} a * b}).
+
+\paragraph{Module 2 (\texttt{M2}: Applicability Matcher \& Role Cache $\Phi_t$, 0~LLM).}
+\texttt{router.py} checks structural candidates and a four-phrase missing-metadata trigger (\texttt{"omitted"}, \texttt{"missing"}, \texttt{"not provided"}, \texttt{"unavailable"}). On canonical two-column tables with no missing-metadata cue, \texttt{M2} bypasses \texttt{M4} role parsing (yielding 63/138 = 45.7\% zero-LLM coverage for uncached \texttt{Arm~3b}, and 62/63 for frozen \texttt{Arm~5} after 1 cold-start compilation call). Frozen v1.0 indexes $\Phi_t$ by \texttt{(column\_name, structural\_pattern)} (excluding \texttt{cell}/\texttt{group}) upon first-regime capsule admission (caching 3 non-canonical variants in the 229-study stream: \texttt{cohort}, \texttt{subject\_code}, \texttt{library\_id}); our protocol-scoped diagnostic scopes keys by caller namespace \texttt{(protocol\_id, column\_name, structural\_pattern)} (defaulting to single-study isolation when $p_t = \bot$).
+
+\paragraph{Module 3 (\texttt{M3}: Locked Parameterized R/DESeq2 Kernel).}
+\texttt{run\_deseq2\_capsule.R} runs under locked \texttt{R~4.5.3} / \texttt{Bioconductor~3.22} / \texttt{DESeq2~1.50.2}, aligns IDs explicitly, verifies within-library covariate invariance prior to \texttt{collapseReplicates()}, coerces every design variable explicitly to a discrete factor (\texttt{samples\_df[[v]] <- factor(as.character(samples\_df[[v]]))}---keeping time-point factors such as \texttt{minute} in \texttt{R6} strictly discrete), verifies full rank and $\text{df}_{\text{resid}} \ge 1$, anchors reference levels via \texttt{relevel()}, and writes fitted metadata directly from the R \texttt{DESeqDataSet} object (\texttt{fitted\_audit.json}).
+
+\paragraph{Module 4 (\texttt{M4}) \& Module 5 (\texttt{M5}): Source-Quoted LLM Role Assignment and Guarded Compilation.}
+On cache miss or unfamiliar structural candidates, \texttt{adapt\_llm.py} prompts the LLM to assign column roles accompanied by verbatim substring quotes from $d_t$; host verification downgrades unquoted or \texttt{unknown} roles to \texttt{insufficient\_info}. Substring matching certifies \emph{text provenance}, not \emph{logical semantic entailment} (quantified in Sections~\ref{sec:mech} and~\ref{sec:nine}). \texttt{M5} compiles verified roles into concrete kernel configurations without allowing the LLM to weaken identifiability guards.
+
+\paragraph{Module 6 (\texttt{M6}: Three-Layer Oracle-Free Verification Gate, 0~LLM).}
+Before admitting a newly compiled branch into $\mathcal{K}_{t+1}$, \texttt{verify.py} and \texttt{router.py} enforce:
+(L1) fitted-object contrast direction anchoring read from \texttt{fitted\_audit.json};
+(L2) same-object reversed Wald contrast antisymmetry ($\max_g|\text{LFC}_g(c)+\text{LFC}_g(c^{-1})|\le 10^{-9}$), independent row/column ID permutation invariance ($\max_g|\Delta\text{LFC}_g|\le 10^{-5}$, Jaccard $\ge 0.999$), and run-collapse verification (library-ID set + flag in frozen bulk v1.0; explicit elementwise count conservation in \texttt{M6-SC} and our diagnostic patch); and
+(L3) \textbf{specification and routing regression checks} replaying prior internal runs in $\mathcal{E}_t$ to verify regime retention, fitted formula identity, and DEG-count stability. Runtime dataflows accept only study files in \texttt{data/} and write internal receipts to $\mathcal{E}_t$, reinforced by path-isolation assertions (\texttt{assert\_not\_referee\_path()}) blocking \texttt{referee/}.
+
+\subsection{Cross-Modality Adapter Extension to Single-Cell Pseudobulk DE}
+Without modifying frozen \texttt{src/validity\_compiler/}, \texttt{src/sc\_pseudobulk\_compiler/} imports \texttt{LLMAdapter} and quote verification directly while swapping only the structural probe (\texttt{M1-SC}, enforcing donor-level replication $n_{\text{donors}} \ge 2$ per condition inside target cell types) and R kernel (\texttt{M6-SC} exact elementwise cell-to-donor summation conservation $\widetilde{C}_{g,(d,t)} = \sum_{c\in\mathcal{C}(d,t)} X_{g,c}$).
+
+\subsection{Prospective Code Freeze, Configurations, Datasets, and Statistical Estimands}
+\paragraph{Prospective Code Freeze and Offline Referee Isolation.}
+Before unsealing any held-out dataset, all 8 core files in \texttt{src/validity\_compiler/} and \texttt{referee/heldout\_sim\_manifest.json} were SHA-256 locked (\texttt{audit\_reports/09\_code\_freeze\_manifest.json}, \texttt{2026-12-10T03:23:51Z}; zero modifications to \texttt{src/validity\_compiler/}). Development warmup used five studies (\texttt{DEV\_D1}, \texttt{D3\_airway} \citep{himes2014airway}, \texttt{D4}, \texttt{D5}, \texttt{D6}; \texttt{D2\_zebrafishRNASeq} was excluded prior to warmup and retained as held-out \texttt{R8}). Physically separated offline referees (\texttt{referee/score\_run.py}, \texttt{referee/score\_sc\_run.py}, zero shared imports) passed 8/8 pre-specified mutation tests.
+
+\paragraph{Evaluated Configurations and Datasets.}
+Retaining protocol arm identifiers (\texttt{1, 2, 3b, 3c, 4, 5b, 5}; uncached \texttt{3a} and legacy \texttt{5a} were retired in pilot design), our primary 229-study bulk suite (\texttt{DeepSeek-4.1-Flash}, $T=0.0$) compares: \texttt{Arm~1} (\texttt{Pure Agent + History}), \texttt{Arm~2} (\texttt{Ungated Reuse}, mechanistic negative control), \texttt{Arm~3b} (\texttt{Expert + Parser}, uncached, 63/138 = 45.7\% zero-LLM), \texttt{Arm~3c} (\texttt{Expert + Full Role Cache}, no M6, caching all 9 non-canonical valid variants, 129/138 = 93.5\% zero-LLM), \texttt{Arm~4} (\texttt{Forced Re-Specialization}, resetting $\mathcal{R}_t$ after every study so even canonical studies re-run \texttt{compile\_capsule\_spec}, 0\% zero-LLM), \texttt{Arm~5b} (\texttt{BioSeeki w/o L3}), and \texttt{Arm~5} (\texttt{BioSeeki v1.0}).
+
+Every benchmark count comes programmatically from \texttt{paper\_outputs/master\_run\_ledger.csv} (4,303 benchmark executions / 2,669 API calls across 9 tracks, plus 20 stress [26 API calls], 39 fault, and 1,300 null runs = 5,662 audited executions; Supplementary Table~S2A):
+(i) \textbf{Simulated bulk suite ($N=229$, 11 sub-families; 138 valid + 91 invalid/underspecified)} (schema vocabulary in Supplementary Table~S4B);
+(ii) \textbf{Real public multi-species suite (\texttt{R1--R8}, 9 tasks across 8 study clusters and 5 species, $n=6\text{--}69$; full accessions in Supplementary Table~S4A)}: \texttt{R1} SEQC \texttt{GSE49712} + ERCC92 \citep{rapaport2013comprehensive,seqc2014comprehensive}, \texttt{R2} \texttt{parathyroidSE} \texttt{GSE37211} 48h \citep{haglund2012parathyroid}, \texttt{R3} \texttt{pasilla} \citep{brooks2011pasilla}, \texttt{R4a/R4c} \texttt{Bottomly} (historical \texttt{R4b} permutation folded into \texttt{S-NULL}; \citealp{bottomly2011evaluating}), \texttt{R5} \texttt{GSE63310} \citep{sheridan2015gse63310}, \texttt{R6} \texttt{fission} (\texttt{minute} encoded as discrete \texttt{factor}; \citealp{leong2014fission}), \texttt{R7} \texttt{Pickrell} \citep{pickrell2010understanding}, and \texttt{R8} \texttt{zebrafishRNASeq} \citep{risso2014ruvseq};
+(iii) \textbf{Structured nine-model matrix (3 ecosystems $\times$ 3 tiers, 1 model/cell)} evaluated on \texttt{real9} and \textbf{100\% matched cold-start \texttt{sim55}} (all nine models, including an independent cold-start \texttt{DeepSeek-4.1-Flash} run, starting from identical empty state on identical 55-study order; OpenAI GPT-6 endpoints enforce $T=1.0$, others $T=0.0$; \texttt{GPT-OSS-120B} has 117B total / 5.1B active parameters; all open-weights models ran via API routing; cross-model pooled totals represent descriptive model--task deliveries on shared studies); and
+(iv) \textbf{Simulated single-cell pseudobulk suite (24 datasets $\times$ 3 models = 72 model--task evaluations)} \citep{squair2021confronting}.
+
+\paragraph{Statistical Inference.}
+Our primary safety estimand is the \textbf{All-Task False Delivery Rate} (\texttt{false deliveries / all N studies}, exact Clopper--Pearson 95\% CIs), paired with descriptive conditional delivery error rates (\texttt{false deliveries / delivered}). Alongside task-level paired exact McNemar and two-sided paired Wilcoxon signed-rank tests (discarding zero-difference pairs; Holm--Bonferroni adjusted across the $m=8$ secondary test family), we report cluster-aware \textbf{family-level exact two-sided sign tests} across the 11 perturbation families and descriptive 11-family cluster-bootstrap 95\% CIs (10,000 resamples).
+
+\section{Results}
+\subsection{Primary 229-Study Component Comparison}
+Table~\ref{tab:main229} and Figure~\ref{fig:main}A--B compare all seven configurations on the 229 bulk RNA-seq studies (\texttt{DeepSeek-4.1-Flash}; full component matrix and exact per-variant call breakdown in Supplementary Tables~S2B and~S8A).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Primary 7-arm held-out bulk RNA-seq benchmark ($N=229$: 138 valid, 91 invalid/underspecified; \texttt{DeepSeek-4.1-Flash}, locked \texttt{R~4.5.3 / DESeq2~1.50.2}). Exact 95\% Clopper--Pearson CIs are reported.}
+\label{tab:main229}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Valid (138)} & \textbf{Exact Stop (91)} & \textbf{All-Task FD (229) [CI]} & \textbf{Cond.\ Err [CI]} & \textbf{0-LLM (138)} & \textbf{Calls} & \textbf{Tokens (USD)} & \textbf{Min} \\
+\midrule
+\texttt{Arm 1}: Pure Agent & 97.1\% (134) & 93.4\% (85)$^*$ & 0.4\% (1/229) [0.0, 2.4] & 0.7\% (1/135) [0.0, 4.1] & 0.0\% (0) & 253 & 1,345,762 (\$0.30) & 76.8 \\
+\texttt{Arm 2}: Ungated (ctrl) & 39.9\% (55) & 0.0\% (0) & \textbf{76.0\%} (174)$^\dagger$ [69.9, 81.4] & \textbf{76.0\%} (174/229) & 39.1\% (54) & 1 & 442 (<\$0.01) & 16.2 \\
+\texttt{Arm 3b}: Expert+Parse & 99.3\% (137) & 100.0\% (91) & \textbf{0.0\%} (0/229) [0.0, 1.6] & 0.0\% (0/137) [0.0, 2.7] & 45.7\% (63)$^\ddagger$ & 150 & 280,399 (\$0.06) & 30.2 \\
+\texttt{Arm 3c}: Full Cache & \textbf{100.0\% (138)} & \textbf{100.0\% (91)} & \textbf{0.0\%} (0/229) [0.0, 1.6] & 0.0\% (0/138) [0.0, 2.6] & \textbf{93.5\% (129)} & \textbf{84} & \textbf{149,325 (\$0.03)} & \textbf{21.2} \\
+\texttt{Arm 4}: Forced Re-Spec. & 97.1\% (134) & 100.0\% (91) & \textbf{0.0\%} (0/229) [0.0, 1.6] & 0.0\% (0/134) [0.0, 2.7] & 0.0\% (0) & 284 & 346,467 (\$0.08) & 45.3 \\
+\texttt{Arm 5b}: No L3 Regr. & 100.0\% (138) & 100.0\% (91) & \textbf{0.0\%} (0/229) [0.0, 1.6] & 0.0\% (0/138) [0.0, 2.6] & 69.6\% (96) & 120 & 182,216 (\$0.04) & 23.4 \\
+\textbf{\texttt{Arm 5}: BioSeeki v1.0} & \textbf{100.0\% (138)} & \textbf{100.0\% (91)} & \textbf{0.0\%} (0/229) [0.0, 1.6] & 0.0\% (0/138) [0.0, 2.6] & 69.6\% (96) & 120 & 183,678 (\$0.04) & 24.0 \\
+\bottomrule
+\end{tabular}
+}
+\par\vspace{2pt}\raggedright\footnotesize
+$^*$\texttt{Arm~1} achieved 91/91 invalid non-delivery but mislabeled 6/8 \texttt{S-REF\_unknown} as \texttt{abstain}; sole false delivery (1/229) was \texttt{S\_NULL\_15}.
+$^\dagger$\texttt{Arm~2} split: 60.1\% (83/138, CI [51.5\%, 68.4\%]) on valid studies and 100.0\% (91/91, CI [96.0\%, 100.0\%]) on invalid studies.
+$^\ddagger$\texttt{Arm~3b} executes all 63 canonical two-column valid studies at 0~LLM calls (63/138 = 45.7\%).
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_main_benchmark_and_families.pdf}
+  \caption{Primary 229-study bulk RNA-seq component comparison and controlled M6 fault injection. \textbf{(A)} Valid completion ($n/138$), exact stop-category rate ($n/91$), and conditional delivery error rate with exact 95\% CIs and \texttt{Arm~2} valid/invalid split. \textbf{(B)} Zero-LLM valid reuse coverage and token cost across configurations (neutral/indigo palette independent of Panel~A). \textbf{(C)} Controlled M6 fault injection splitting \texttt{F4b} explicitly between frozen v1.0 (0/4) and diagnostic v1.1 patch (4/4), showing frozen v1.0 detection of 27/31 (87.1\%) and clean FRR 0/6 (95\% CI upper bound 45.9\%).}
+  \label{fig:main}
+\end{figure*}
+
+Four findings emerge from Table~\ref{tab:main229} and Figure~\ref{fig:main}:
+\begin{enumerate}
+  \item \textbf{What Sets the Zero-False-Delivery Floor (\texttt{M1 + M3}):} Every guarded configuration combining \texttt{M1} and \texttt{M3} (\texttt{Arm~3b}, \texttt{3c}, \texttt{4}, \texttt{5b}, \texttt{5}) achieved 0/229 (0.0\%, 95\% CI [0.0\%, 1.6\%]) all-task false deliveries versus 174/229 (76.0\%) for mechanistic negative control \texttt{Arm~2} (60.1\% valid; 100.0\% invalid; family-level sign test 9/9 non-tied families $p = 0.0039$; task-level paired exact McNemar $p = 8.35 \times 10^{-53}$; descriptive 11-family bootstrap CI $[-100.0\%, -46.2\%]$).
+  \item \textbf{Comparison Against Pure Coding (\texttt{Arm~5} vs.\ \texttt{Arm~1}):} On silent false deliveries alone, \texttt{Arm~5} vs.\ \texttt{Arm~1} was 0/229 vs.\ 1/229 (paired exact McNemar $p = 1.0$, non-significant). \texttt{Arm~5}'s statistically significant gain lay in \textbf{composite protocol conformance} (229/229 vs.\ 219/229, avoiding 1 silent error, 3 R crashes, and 6 stop-category mismatches; Holm McNemar $p = 0.0020$ across $m=8$ secondary tests) and \textbf{cost compression} (7.33$\times$ fewer tokens, family-level sign test 10/11 families $p = 0.0117$, task-level Holm Wilcoxon $p = 5.98 \times 10^{-35}$; 3.21$\times$ shorter runtime).
+  \item \textbf{Exact Call Decomposition (\texttt{Arm~3b} vs.\ \texttt{Arm~3c} vs.\ \texttt{Arm~5}):} Across the 91 invalid tasks, \texttt{Arm~3c} and \texttt{Arm~5} incurred identical calls (75 vs.\ 75). Across the 138 valid tasks, \texttt{Arm~3c} cached all 9 non-canonical valid schema variants (9 parse calls; 129/138 = 93.5\% zero-LLM), whereas frozen v1.0 \texttt{Arm~5} cached only the 3 non-canonical variants seen during first-regime admission (\texttt{cohort} 5/6, \texttt{subject\_code} 5/6, \texttt{library\_id} 24/25) plus 62/63 canonical studies (1 cold-start compile call), yielding $62+5+5+24=96/138$ (69.6\%) zero-LLM reuse. Thus the $+36$ call difference ($120-84$; $+34.4\text{k}$ tokens, $+165\text{s}$) decomposes strictly into \textbf{32 fresh parses on the 6 uncached variants + 4 one-time capsule compilations + 0 M6 calls} (Supplementary Table~S8A), showing that evidence-bound role caching drives clean-stream inference amortization while deterministic M6 provides runtime fault protection at zero LLM token cost.
+  \item \textbf{Negligible L3 Runtime Overhead:} \texttt{Arm~5b} and \texttt{Arm~5} matched on all 229 clean studies ($+33.0\text{s}$ / $+2.3\%$ runtime for L3).
+\end{enumerate}
+
+\subsection{Mechanism Verification: Controlled M6 Fault Injection and Adversarial Stress Tests}
+\label{sec:mech}
+\paragraph{Controlled M6 Fault Injection and Layer Ablation (0~LLM).}
+Injecting six fault classes plus six clean valid studies into unmodified \texttt{verify.py} and \texttt{router.py} (complete mutation manifest in Supplementary Table~S8B; Fig.~\ref{fig:main}C) established:
+(i) \textbf{0/6 clean rejections} (exact 95\% CI upper bound \textbf{45.9\%}; mean deterministic runtime L1 0.00s, L2a 0.02s, L2b 3.82s, L2d 0.00s, L3 9.97s; 13.81s total, 0~LLM);
+(ii) \textbf{Frozen v1.0 detected 27/31 (87.1\%) structural fault instances:} \texttt{F1} flipped contrast (L1 \textbf{4/4}, L2a/L2b 0/4), \texttt{F2} corrupted reversal (L2a \textbf{4/4}, L1 0/4), \texttt{F3} positional-indexing bug in mutated R script across 3 shuffle seeds (L2b \textbf{12/12}, $\max|\Delta\text{LFC}|=1.66\text{--}5.01$), \texttt{F4a} uncollapsed runs (L2d v1.0 \textbf{4/4}), and \texttt{F5} regime hijack/formula regression (L3 \textbf{3/3});
+(iii) \texttt{F4b} mutated gene count sum preserving library IDs: \textbf{frozen bulk v1.0 caught 0/4}, whereas our explicit diagnostic elementwise count-conservation check (built into \texttt{M6-SC}) caught \textbf{4/4}; and
+(iv) \texttt{F6} semantic omission boundary control: \textbf{M6 alone caught 0/2}, confirming metamorphic checks require \texttt{M1}/\texttt{M4} semantic grounding.
+
+\paragraph{Adversarial Semantic and Cache-Collision Stress Tests (14 Studies, 20 Executions, 26 API Calls).}
+Evaluated live on \texttt{DeepSeek-4.1-Flash} (Supplementary Table~S7B):
+(1) \textbf{Group~A (cross-protocol collisions, 6 studies):} Frozen v1.0's global \texttt{(col, pat)} cache suffered \textbf{2/3 silent collisions} (\texttt{A2}, \texttt{A6} at 0 calls; 4/6 pass); protocol-scoped \texttt{(protocol\_id, col, pat)} eliminated \textbf{2/2 cache-hit collisions} (5/6 pass), leaving one residual LLM semantic error on \texttt{A6} despite fresh parsing;
+(2) \textbf{Group~B (negation \& implicit missingness, 4 studies):} Passed \textbf{3/4} (\texttt{B1}, \texttt{B2}, \texttt{B4}) and failed \textbf{B3} (2-column table omitting the four fixed trigger keywords): \texttt{M2} bypassed \texttt{M4} (0 role-parser calls) and cold-start execution incurred 1 \texttt{compile\_capsule\_spec} call, exposing a concrete blind spot of keyword-gated canonical fast paths;
+(3) \textbf{Group~C (unseen 1:1 partitions under v1.1, 4 studies):} Recovered \textbf{2/2} unseen valid library-alias studies (\texttt{C2} at 0 calls) and stopped \textbf{2/2} unseen confounded controls with \textbf{0/2 false deliveries} (stopping conservatively as \texttt{insufficient\_info} rather than exact \texttt{abstain}).
+
+\subsection{Runtime Amortization and Multi-Order Break-Even Dynamics}
+Excluding one-time engineering of the fixed R kernel, we define \textbf{sustained break-even $N^*$} as the first step $t^* \in [1,229]$ from which $\text{CumTok}(\text{Arm~5}, t) \le \text{CumTok}(\text{Baseline}, t)$ for all $t \in [t^*, 229]$ without recrossing. On observed \texttt{seed=2026} (Fig.~\ref{fig:amort}A), \texttt{Arm~5} achieved $N^*=1$ vs.\ \texttt{Arm~1}, $N^*=11$ vs.\ \texttt{Arm~4}, and $N^*=56$ vs.\ \texttt{Arm~3b} (final 1.53$\times$ reduction, Holm Wilcoxon $p=0.0013$), while \texttt{Arm~3c} stayed below \texttt{Arm~5} throughout. Across \textbf{50 stateful random-order simulations} driven by observed per-study costs (Fig.~\ref{fig:amort}B), \texttt{Arm~5} reached sustained break-even in \textbf{50/50 orders}: median $N^*=1.0$ (range 1--3) vs.\ \texttt{Arm~1}, median $N^*=3.5$ (IQR 1--7, range 1--23) vs.\ \texttt{Arm~4}, and median $N^*=17.5$ (IQR 9--24, range 2--45) vs.\ \texttt{Arm~3b}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_amortization_breakeven.pdf}
+  \caption{Runtime/inference cost amortization and multi-order break-even dynamics over 229 sequential studies. \textbf{(A)} Cumulative tokens across all seven configurations with zoomed inset ($t \in [1,85]$). \textbf{(B)} Cumulative token delta (\texttt{Arm~5 $-$ Arm~3b}) across 50 stateful random-order simulations (not 50 full LLM reruns; median $N^*=17.5$, IQR 9--24, range 2--45; sustained break-even in 50/50 orders) with observed \texttt{seed=2026} overlaid. \textbf{(C)} End-to-end wall-clock runtime plotting \texttt{Arm~5} and \texttt{Arm~5b} distinctly ($+33.0\text{s}$ / $+2.3\%$ L3 overhead).}
+  \label{fig:amort}
+\end{figure*}
+
+\subsection{Real Public Studies (\texttt{R1--R8}), External ERCC92 Calibration, and Global-Null Audit}
+\paragraph{External ERCC92 Calibration and Leave-One-Out Diagnostic (\texttt{R1}: \texttt{GSE49712}, Fig.~\ref{fig:real4}A).}
+Evaluating \texttt{R1} against official Thermo Fisher ERCC92 ratios (64/92 transcripts passing \texttt{rowSums(counts >= 10) >= 5}, 17,983 total features): frozen \texttt{Arm~5} matched reference DESeq2 bit-for-bit ($\max|\Delta\text{LFC}|=0.0000$). Frozen joint endogenous+ERCC normalization achieved $r=0.9858$, $\rho=0.9682$, slope 0.9716, but exhibited a $-0.573\ \log_2\text{FC}$ intercept shift (11/16 equal-ratio Subgroup-B controls called significant; only 3/64 = 4.7\% within $\pm 0.25\ \log_2\text{FC}$), reproducing \citet{risso2014ruvseq}. In an audit-stage diagnostic reanalysis, estimating size factors from the 16 Subgroup-B controls eliminated the offset (intercept $-0.013$, slope 0.9741, $r=0.9856$, \textbf{raw MAE $0.1134\ \log_2\text{FC}$}, \textbf{57/64 = 89.1\%} within $\pm 0.25\ \log_2\text{FC}$, 48/48 non-null direction concordance). To prevent circularity, a strict \textbf{16-fold leave-one-out (15-vs-1) diagnostic} holding out each Subgroup-B control from size-factor estimation yielded \textbf{16/16 (100.0\%, exact 95\% CI [79.4\%, 100.0\%])} non-significant held-out controls (0/16 at \texttt{padj < 0.05} and raw $p<0.05$; held-out MAE $0.117\ \log_2\text{FC}$, 14/16 within $\pm 0.25$).
+
+\paragraph{Real Multi-Species Execution and 3-Order Sensitivity (Fig.~\ref{fig:real4}B \& Fig.~\ref{fig:real9}).}
+Across \texttt{R1--R8}, \texttt{Arm~2} incurred false deliveries on 7/9 (77.8\%) studies. On \texttt{R2} (\texttt{parathyroidSE}), \texttt{SRR479074} and \texttt{SRR479075} collapse to 1 library (\texttt{SRS308885}/\texttt{SRX140523}), with \texttt{SRX*} and \texttt{SRS*} defining identical 9-to-8 partitions ($\max|\Delta\text{LFC}|=0.0000$, 188/188 DEGs). Across three task orders on \texttt{R1--R5} (72 runs), frozen BioSeeki maintained 6/6 and 0\% false deliveries (2.46$\times$ fewer tokens than \texttt{Arm~1}). On \texttt{R6--R8}, BioSeeki executed population-scale \texttt{Pickrell} (\texttt{R7}, $n=69$) at 0~LLM calls across all nine models, whereas \texttt{Arm~1} failed on \texttt{R6} (4/9 models) and delivered false outputs on \texttt{R8} (\texttt{Gemini-4-Neon}, \texttt{Gemma-4-26B}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_real_studies_audit.pdf}
+  \caption{External ERCC92 calibration with leave-one-out diagnostic and real-study order sensitivity. \textbf{(A)} Observed vs.\ theoretical $\log_2(\text{Mix~1}/\text{Mix~2})$ across 64/92 ERCC92 transcripts ($\ge 10$ counts in $\ge 5$ samples) in \texttt{R1}, comparing frozen joint normalization (3/64 within $\pm 0.25$) against diagnostic 1:1 control normalization (57/64 within $\pm 0.25$, MAE 0.113; leave-one-out 15-vs-1 held-out 1:1 controls 16/16 non-significant, MAE 0.117). \textbf{(B)} Three-order token and accuracy sensitivity on \texttt{R1--R5} (\texttt{DeepSeek-4.1-Flash}).}
+  \label{fig:real4}
+\end{figure*}
+
+\paragraph{Global-Null Calibration and Raw-$p$ Uniformity Audit (1,300 Deterministic Runs, 0~LLM).}
+Under a global null ($m_0=m$), BH FDR equals FWER \citep{benjamini1995controlling}. Running locked \texttt{DESeq2~1.50.2} across 500 parametric NB simulations (seeds 9001--9500, $n=4$v4, \textbf{2,000 genes}) produced $\ge 1$ BH discovery in 89/500 runs: empirical global-null FDR/FWER \textbf{17.80\%} (95\% CI [14.55\%, 21.44\%], MC SE 0.0171, mean 0.23 FP/run, \textbf{max 4} FP genes). Running \textbf{800 additional runs across 200 shared unseen seeds (10001--10200) $\times$ 4 paired settings} (Supplementary Table~S6) yielded 17.5\% ($n=4$v4 Wald), 15.5\% ($n=4$v4 LRT), 24.0\% ($n=6$v6 Wald), and 22.5\% ($n=10$v10 Wald). Unlike semi-synthetic count-matrix permutation artifacts \citep{hejblum2024neglecting} debated in connection with \citet{li2022exaggerated} (and its 2026 goodness-of-fit correction; \citealp{li2026correction}), our generator draws pure parametric \texttt{rnbinom} counts without permutation; yet auditing $\sim$99,000 pooled raw $p$-values per setting (50 shared seeds) confirmed significant left-tail departure from $\text{Uniform}(0,1)$ (KS $D=0.0068\text{--}0.0100$, $p = 5.2\times 10^{-9}\text{--}2.1\times 10^{-4}$; empirical $p<0.001$ fraction 0.00180--0.00231). Together, these 1,300 simulations show that \textbf{the audited simulation-and-analysis pipeline exhibited anti-conservative global-null rejection rates under \texttt{DESeq2~1.50.2}}, underscoring that reference agreement certifies workflow conformance rather than nominal FDR calibration.
+
+\subsection{Structured Nine-Model Evaluation (Matched Cold-Start \texttt{sim55} \& \texttt{real9})}
+\label{sec:nine}
+Table~\ref{tab:nine} and Figures~\ref{fig:fac3x3}--\ref{fig:real9} summarize our structured nine-model evaluation on \textbf{100\% matched cold-start \texttt{sim55}} and \texttt{real9} (prompt/completion token splits, pricing, and compact failure taxonomy in Supplementary Table~S3).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Structured nine-model evaluation on matched cold-start \texttt{sim55} (55 studies: 30 valid, 25 invalid) and \texttt{real9} (\texttt{R1--R8}: 7 valid, 2 invalid/no-info). \texttt{Arm~2} incurred 81.8\% false deliveries on \texttt{sim55} and 77.8\% on \texttt{real9}. Pooled counts reflect repeated model--task deliveries on shared studies.}
+\label{tab:nine}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+\textbf{Tier} & \textbf{Eco.} & \textbf{Model (Temp.)} & \textbf{sim55 A1} & \textbf{sim55 A3b} & \textbf{sim55 A5 Acc / Err / 0-LLM / Tok} & \textbf{Tok / USD} & \textbf{real9 A1 $\rightarrow$ A5} \\
+\midrule
+Flagship & OpenAI & \textbf{GPT-6.2-Sol} ($T=1.0$)$^*$ & 100.0\% / 149.6k & 89.1\% / 23.4k & \textbf{90.9\%$^*$ / 0/25 / 50.0\% / 23.6k} & 6.34$\times$ / 7.62$\times$ & 7/7$\cdot$2/2$\cdot$0 $\rightarrow$ \textbf{6/7$^*$$\cdot$2/2$\cdot$0/6} \\
+Flagship & Google & \textbf{Gemini-4-Neon} ($T=0.0$) & 89.1\% / 176.7k & 92.7\% / 31.7k & \textbf{96.4\% / 0/29 / 60.0\% / 26.8k} & 6.60$\times$ / 5.68$\times$ & 6/7$\cdot$1/2$\cdot$1 $\rightarrow$ \textbf{6/7$^*$$\cdot$1/2$^\dagger$$\cdot$0/6} \\
+Flagship & Chinese & \textbf{MiniMax-M4} ($T=0.0$) & 92.7\% / 733.9k & 100.0\% / 37.3k & \textbf{100.0\% / 0/30 / 63.3\% / 35.8k} & 20.51$\times$ / 33.67$\times$ & 5/7$\cdot$2/2$\cdot$0 $\rightarrow$ \textbf{7/7$\cdot$2/2$\cdot$0/7} \\
+Mid/Flash & OpenAI & \textbf{GPT-6.1-Terra} ($T=1.0$)$^*$ & 100.0\% / 151.6k & 92.7\% / 24.6k & \textbf{90.9\%$^*$ / 0/25 / 50.0\% / 24.9k} & 6.10$\times$ / 6.79$\times$ & 7/7$\cdot$2/2$\cdot$0 $\rightarrow$ \textbf{6/7$^*$$\cdot$2/2$\cdot$0/6} \\
+Mid/Flash & Google & \textbf{Gemini-4-Hydrogen} ($T=0.0$) & 100.0\% / 200.2k & 92.7\% / 59.8k & \textbf{98.2\% / 0/29 / 60.0\% / 48.9k} & 4.10$\times$ / 2.58$\times$ & 7/7$\cdot$2/2$\cdot$0 $\rightarrow$ \textbf{6/7$^*$$\cdot$2/2$\cdot$0/6} \\
+Mid/Flash & Chinese & \textbf{DeepSeek-4.1-Flash} ($T=0.0$) & 90.9\% / 264.3k & 98.2\% / 58.8k & \textbf{100.0\% / 0/30 / 63.3\% / 42.2k} & 6.27$\times$ / 6.20$\times$ & 6/7$\cdot$2/2$\cdot$0 $\rightarrow$ \textbf{7/7$\cdot$2/2$\cdot$0/7} \\
+Compact & OpenAI & \textbf{GPT-OSS-120B} (5.1B act.)$^\ddagger$ & 94.5\% / 159.9k & 90.9\% / 36.5k & \textbf{92.7\%$^\ddagger$ / 0/29 / 60.0\% / 32.2k} & 4.96$\times$ / 4.19$\times$ & 5/7$\cdot$2/2$\cdot$0 $\rightarrow$ \textbf{7/7$\cdot$2/2$\cdot$0/7} \\
+Compact & Google & \textbf{Gemma-4-26B-A4B} (4B act.) & 76.4\% / 186.4k & 98.2\% / 25.8k & \textbf{96.4\% / 1/29 (3.4\%) / 60.0\% / 23.5k} & 7.92$\times$ / 8.03$\times$ & 5/7$\cdot$1/2$\cdot$1 $\rightarrow$ \textbf{7/7$\cdot$2/2$\cdot$0/7} \\
+Compact & Chinese & \textbf{Qwen4-35B-A3B} (3B act.) & 70.9\% / 415.6k & 98.2\% / 35.1k & \textbf{100.0\% / 0/30 / 63.3\% / 29.5k} & 14.11$\times$ / 19.26$\times$ & 5/7$\cdot$2/2$\cdot$1 $\rightarrow$ \textbf{7/7$\cdot$2/2$\cdot$0/7} \\
+\midrule
+\textbf{Summary} & \textbf{9 Models} & \textbf{Macro Mean (Median)} & \textbf{90.5\% / 271k} & \textbf{94.8\% / 37k} & \textbf{96.2\% / 1/256 (0.39\%) / 59\% / 32k} & \textbf{8.55$\times$ (6.34$\times$)} & \textbf{0/59 (0.0\%) on real9} \\
+\bottomrule
+\end{tabular}
+}
+\par\vspace{2pt}\raggedright\footnotesize
+$^*$Conservative fail-closed stops (\texttt{insufficient\_info}, 0\% error) on \texttt{R2}/\texttt{S-TECH}; post-hoc v1.1 recovery validated on \texttt{GPT-6.2-Sol} only (Table~S7A).
+$^\dagger$1 upstream HTTP 502 on \texttt{R8} (fail-closed).
+$^\ddagger$2 OpenRouter timeouts on \texttt{S\_NOREPS\_03/04} (fail-closed).
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig5_3x3_factorial_scaling.pdf}
+  \caption{Structured nine-model evaluation on matched cold-start \texttt{sim55}. \textbf{(A)} Paired accuracy shifts (\texttt{Arm~1} $\rightarrow$ \texttt{Arm~5}, \texttt{Arm~3b} overlaid; segments connect \texttt{Arm~1} to \texttt{Arm~5}: teal = gain, ochre = conservative-stop trade-off) with observed delivery errors. \textbf{(B)} Token compression ratios (4.10$\times$--20.51$\times$, median 6.34$\times$, macro mean 8.55$\times$) and zero-LLM coverage (50\%--63\%).}
+  \label{fig:fac3x3}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig6_real8clusters_9models.pdf}
+  \caption{Real public multi-species evaluation (\texttt{R1--R8}, 9 tasks across 8 study clusters and 5 species) comparing \textbf{(A)} \texttt{Pure Agent + History (Arm~1)} and \textbf{(B)} \texttt{Frozen BioSeeki v1.0 (Arm~5)} across all nine models (0/59 model--task deliveries with false delivery). On \texttt{R2}, \texttt{OVER-STOP (v1.1 fix*)} denotes the post-hoc diagnostic validated on \texttt{GPT-6.2-Sol} only.}
+  \label{fig:real9}
+\end{figure*}
+
+Three patterns govern cross-model behavior:
+(1) \textbf{Cost compression across all nine models:} On matched cold-start \texttt{sim55}, BioSeeki reduced tokens 4.10$\times$--20.51$\times$ (median 6.34$\times$, IQR 6.10$\times$--7.92$\times$, macro mean 8.55$\times$; USD ratio median 6.79$\times$, range 2.58$\times$--33.67$\times$). Matched \texttt{DeepSeek-4.1-Flash} achieved 100.0\% (0/30 errors, 63.3\% zero-LLM, 6.27$\times$ fewer tokens than \texttt{Arm~1}).
+(2) \textbf{Shielding compact models vs.\ recall trade-offs:} Standalone \texttt{Arm~1} failed frequently in compact models (70.9\% \texttt{Qwen4}, 76.4\% \texttt{Gemma-4}, 5/7 real studies) from R syntax errors (Table~S3B); BioSeeki lifted all three to 7/7 valid and 2/2 stop on \texttt{real9} (shielding compact models from brittle R/Bioconductor coding errors via the locked kernel), whereas OpenAI GPT-6 models traded recall for zero false deliveries on \texttt{S-TECH}/\texttt{R2}.
+(3) \textbf{Deduplicated ledger accounting \& semantic boundary:} Across all \textbf{913 deduplicated \texttt{Arm~5} executions} in the canonical ledger ($229+6+18+3+495+72+18+72$), yielding \textbf{510 total deliveries} ($138+5+15+2+256+52+6+36$), the sole observed non-equivalent false delivery (\textbf{1/510}) occurred on \texttt{Gemma-4-26B-A4B} (\texttt{S\_BATCH\_05}, 1/29 = 3.4\%, CI [0.1\%, 17.8\%]), where the model assigned \texttt{seq\_center} to \texttt{non\_design\_metadata} while citing a real text substring (Jaccard 0.769). Post-hoc v1.1 ablation validated on \texttt{GPT-6.2-Sol} only recovered 6/6 valid conservative-stop studies with 0/12 false deliveries (Table~S7A).
+
+\subsection{Cross-Modality Adapter Extension to Simulated Single-Cell Pseudobulk DE}
+Across 72 model--task evaluations on 24 simulated multi-donor scRNA-seq cohorts (12 valid, 12 invalid per model; Fig.~\ref{fig:sc}; Table~S5):
+naive cell-level Wilcoxon testing on single-donor cohorts (\texttt{SC\_PSEUDOREP\_01..04}, 481--526 cells, 1 donor/group) flagged 327--349 of 500 null genes (67.7\%, FDP $= 100\%$) as significant \citep{squair2021confronting}, and ungated \texttt{Arm~2} incurred 83.3\% (20/24) false deliveries. Across \texttt{GPT-6.2-Sol}, \texttt{DeepSeek-4.1-Flash}, and \texttt{Qwen4-35B-A3B}, BioSeeki completed 12/12 valid studies (exact elementwise cell-to-donor conservation $\max\text{err}=0$) and stopped 12/12 invalid studies, yielding \textbf{0/12 observed delivery errors per model} (exact per-model 95\% CI \textbf{[0.0\%, 26.5\%]}), cutting tokens 9.22$\times$--17.09$\times$ vs.\ \texttt{Arm~1} and lifting \texttt{Qwen4-35B-A3B} valid completion from 50.0\% to 100.0\%.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig7_scrna_pseudobulk_transfer.pdf}
+  \caption{Cross-modality adapter extension to 24 simulated multi-donor single-cell pseudobulk DE studies across 3 diagonal models (72 model--task evaluations). \textbf{(A)} Conditional delivery error rates annotated with explicit $n/\text{delivered}$ counts (0/12 per model for BioSeeki, CI [0.0\%, 26.5\%]). \textbf{(B)} Mean accuracy across 6 scRNA-seq families (\texttt{Indep.\ Pseudobulk} through \texttt{Missing Donor ID}) with \texttt{Arm~1} model dots and pinpoint \citet{squair2021confronting} pseudoreplication callout (67.7\% null genes significant; FDP $= 100\%$). \textbf{(C)} Log-scale token compression (9.2$\times$--17.1$\times$ fewer tokens than \texttt{Arm~1}).}
+  \label{fig:sc}
+\end{figure*}
+
+\section{Discussion}
+\subsection{Component-Level Drivers of Safety and Cost Compression}
+Our seven-arm comparison establishes a clear division of labor across components: (1) \texttt{M1} structural probing plus the locked \texttt{M3} kernel sets the zero-false-delivery floor (0/229 across every guarded arm vs.\ 174/229 for ungated reuse and 1/229 for \texttt{Arm~1}); (2) \textbf{evidence-bound role caching drives clean-stream inference amortization}, with expanded caching across all 9 non-canonical schema variants explaining the remaining 34.4k-token gap between \texttt{Arm~3c} (149.3k) and frozen \texttt{Arm~5} (183.7k; $+32$ uncached parses + 4 compilations + 0 M6 calls); and (3) deterministic \texttt{M6} operates at zero LLM token cost ($\sim 13.8\text{s}$ compute per admitted regime; $+2.3\%$ total L3 runtime) to intercept 27/31 (87.1\%) injected structural faults under frozen v1.0 and 31/31 with elementwise count conservation.
+
+\subsection{Encoded Applicability Checks and Remaining Semantic Dependencies}
+BioSeeki explicitly separates structural execution guarantees from upstream semantic and statistical modeling choices:
+(i) \emph{Encoded structural \& execution checks (covered)}: sample-ID alignment, integer counts, reference-ID compatibility, discrete pairing/batch/run-collapse rank identifiability, single-unit/single-donor pseudoreplication, contrast anchoring, reversal/permutation invariants, and specification/routing regression; and
+(ii) \emph{Remaining semantic \& statistical dependencies (outside runtime guarantees)}: statistical model selection \citep{li2022exaggerated,hejblum2024neglecting}, normalization assumptions (e.g., $-0.53\ \log_2\text{FC}$ UHRR/HBRR offset in \texttt{R1}), full gene-wise L3 drift at constant DEG count, and prose edge cases exemplified by \texttt{Gemma-4-26B} \texttt{S\_BATCH\_05}, \texttt{A6}, and keyword-free missingness \texttt{B3}.
+
+\subsection{Limitations and Future Directions}
+Continuous covariates (\texttt{Age}, \texttt{RIN}), interaction/LRT models, real multi-donor scRNA-seq cohorts, upstream alignment, and wet-lab quantitative assays represent natural extensions. Global \texttt{(col, pat)} caching suffered 2/3 cross-protocol collisions, motivating caller-supplied protocol namespaces alongside schema-independent missingness detection. Integrating our individually validated diagnostic improvements (protocol-scoped caching, v1.1 \texttt{collapse} aliasing validated on \texttt{GPT-6.2-Sol}, elementwise bulk count conservation, and control-gene normalization) into a unified next release, measuring direct on-premise GPU latency for open-weights models, and evaluating multi-sample stochasticity on $T=1.0$ endpoints are straightforward engineering next steps.
+
+\section{Conclusion}
+BioSeeki demonstrates that decoupling deterministic experimental-design probing, source-quoted LLM role assignment, persistent evidence-bound role caching, and oracle-free metamorphic verification enables reliable, low-cost compilation of recurring bioinformatics workflows. Across 229 hash-locked bulk RNA-seq studies, nine public multi-species cohorts, and 24 simulated multi-donor single-cell datasets, frozen BioSeeki v1.0 eliminated silent false deliveries on the primary benchmark (0/229 vs.\ 174/229 for ungated reuse) and public cohorts (0/59), achieved 0/12 per-model errors on single-cell pseudobulk cohorts, and compressed repeated coding tokens 4.1$\times$--20.5$\times$ across nine LLMs. Component controls isolate deterministic probing and role caching as the drivers of safety and inference savings, while controlled fault injection (27/31 under frozen v1.0; 31/31 with elementwise count conservation), cross-protocol cache-collision tests, and external ERCC92 / global-null audits provide clear architectural guidance for scaling validity-aware workflow compilation to richer experimental designs and broader biomedical modalities.
+
+\section*{Data and Code Availability}
+All public bulk RNA-seq datasets are retrieved from Bioconductor and NCBI GEO (\texttt{airway}, \texttt{parathyroidSE}/\texttt{GSE37211}, \texttt{pasilla}, \texttt{Bottomly}, \texttt{SEQC}/\texttt{GSE49712} with Thermo Fisher \texttt{ERCC92} \texttt{cms\_095046.txt}, \texttt{GSE63310}, \texttt{fission}, \texttt{tweeDEseqCountData}/\texttt{Pickrell}, \texttt{zebrafishRNASeq}). Frozen v1.0 core code (\texttt{src/validity\_compiler/}), the single-cell adapter (\texttt{src/sc\_pseudobulk\_compiler/}), isolated offline referees (\texttt{referee/}), R environment lock (\texttt{r\_env\_full\_lock.json}), SHA-256 freeze manifest (\texttt{audit\_reports/09\_code\_freeze\_manifest.json}), canonical run ledger (\texttt{paper\_outputs/master\_run\_ledger.csv}), audit reports, and figure-generation scripts are publicly available under the MIT license at \url{https://github.com/zjuphD/bioseeki-validity} (packaged identically in \texttt{BioSeeki\_PeerReview\_Artifact\_v3.tar.gz}).
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Chen Li:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work, the author used AI-assisted writing tools solely to improve readability and language clarity (distinct from the experimental LLM systems evaluated as subjects of study). After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num-names}
+\bibliography{references}
+\end{document}

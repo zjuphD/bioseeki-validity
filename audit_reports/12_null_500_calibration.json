@@ -1,0 +1,16 @@
+{
+  "protocol_version": "1.5-phase2",
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "deseq2_version": "1.50.2",
+  "llm_calls": 0,
+  "n_seeds": 500,
+  "seed_range": [9001, 9500],
+  "any_fp_runs": 89,
+  "empirical_fwer": 0.178,
+  "fwer_ci95_clopper_pearson": [0.1455, 0.2144],
+  "mc_se": 0.0171,
+  "mean_fp_genes_per_run": 0.23,
+  "max_fp_genes_in_single_run": 4,
+  "mean_raw_pvalue_lt_005_frac": 0.0558,
+  "elapsed_sec": 181.77
+}

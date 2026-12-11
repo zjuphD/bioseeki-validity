@@ -1,0 +1,5 @@
+- BioSeeki decouples deterministic RNA-seq probing from source-quoted LLM roles.
+- Frozen v1.0 had 0/229 false deliveries and cut coding tokens 4.1x-20.5x (9 LLMs).
+- Component controls separate deterministic safety guards from role-cache savings.
+- Fault injection (27/31 v1.0; 31/31 patched) maps metamorphic gate boundaries.
+- ERCC92 LOO, 9 public cohorts, and scRNA pseudobulk validate operational limits.

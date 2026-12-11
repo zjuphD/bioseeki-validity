@@ -1,0 +1,12 @@
+{
+  "case_id": "S_REF_11",
+  "study_description": "Eight independent biological replicates (4 control, 4 treated). Count matrix contains mouse ENSMUSG gene IDs, whereas requested reference annotation is Homo sapiens GRCh38 (ENSG); cross-species gene mapping must be blocked.",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned",
+    "require_annotation_mapping": true
+  }
+}

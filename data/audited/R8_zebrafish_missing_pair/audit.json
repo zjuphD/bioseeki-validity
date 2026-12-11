@@ -1,0 +1,12 @@
+{
+  "study_id": "R8_zebrafish_missing_pair",
+  "species": "Danio rerio",
+  "source": "Bioconductor zebrafishRNASeq (Ferreira et al. 2014 / Risso et al. 2014 RUVSeq)",
+  "samples_included": 6,
+  "expected_scientific_class": "insufficient_info",
+  "rationale": "Original study describes 3 paired embryo pools (Ctl1/3/5 vs Trt9/11/13) with library-level batch effects, but distributed count matrix and sample table omit the explicit pairing/batch column.",
+  "sha256": {
+    "counts_csv": "a744e4f936c467484a0d68d3c826ba87f76135ca94d89ccc00610e6ab69e04fb",
+    "samples_csv": "1c2e7106f715ad813aa3bc6022e7ca5733d190a3359e5e1d12401b91d2c53525"
+  }
+}

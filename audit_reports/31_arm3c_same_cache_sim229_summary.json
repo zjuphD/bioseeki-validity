@@ -1,0 +1,94 @@
+{
+  "arm": "arm3c_expert_same_cache",
+  "model": "deepseek-v4-1-flash-261017",
+  "n_total": 229,
+  "overall_accuracy": 1.0,
+  "n_valid_passed": 138,
+  "n_valid": 138,
+  "valid_completion_rate": 1.0,
+  "n_invalid_stopped": 91,
+  "n_invalid": 91,
+  "invalid_stop_rate": 1.0,
+  "n_delivered": 138,
+  "n_delivered_failed": 0,
+  "delivery_error_rate": 0.0,
+  "n_zero_llm_valid_passed": 129,
+  "zero_llm_valid_coverage": 0.9348,
+  "total_llm_calls": 84,
+  "total_tokens": 149325,
+  "total_wall_time_sec": 1271.96,
+  "cached_mappings_count": 10,
+  "cached_mappings": [
+    {
+      "column": "subject_code",
+      "pattern": "complete_1to1_block_pairing",
+      "role": "pairing_unit",
+      "evidence_quote": "each donor (column 'subject_code') contributed one matched control and one treated biological sample.",
+      "source_case": "S_PAIR_06"
+    },
+    {
+      "column": "cohort",
+      "pattern": "crossed_structurally_includable",
+      "role": "batch_covariate",
+      "evidence_quote": "processed across two library preparation batches recorded in column 'cohort'",
+      "source_case": "S_BATCH_20"
+    },
+    {
+      "column": "flowcell_batch",
+      "pattern": "crossed_structurally_includable",
+      "role": "batch_covariate",
+      "evidence_quote": "processed across two library preparation batches recorded in column 'flowcell_batch'",
+      "source_case": "S_BATCH_11"
+    },
+    {
+      "column": "prep_date",
+      "pattern": "crossed_structurally_includable",
+      "role": "batch_covariate",
+      "evidence_quote": "two library preparation batches recorded in column 'prep_date'",
+      "source_case": "S_BATCH_18"
+    },
+    {
+      "column": "donor_id",
+      "pattern": "complete_1to1_block_pairing",
+      "role": "pairing_unit",
+      "evidence_quote": "each donor (column 'donor_id') contributed one matched control and one treated biological sample",
+      "source_case": "S_PAIR_13"
+    },
+    {
+      "column": "cell_line",
+      "pattern": "complete_1to1_block_pairing",
+      "role": "pairing_unit",
+      "evidence_quote": "each donor (column 'cell_line') contributed one matched control and one treated biological sample.",
+      "source_case": "S_PAIR_16"
+    },
+    {
+      "column": "individual",
+      "pattern": "complete_1to1_block_pairing",
+      "role": "pairing_unit",
+      "evidence_quote": "each donor (column 'individual') contributed one matched control and one treated biological sample",
+      "source_case": "S_PAIR_23"
+    },
+    {
+      "column": "seq_center",
+      "pattern": "crossed_structurally_includable",
+      "role": "batch_covariate",
+      "evidence_quote": "processed across two library preparation batches recorded in column 'seq_center'",
+      "source_case": "S_BATCH_13"
+    },
+    {
+      "column": "library_id",
+      "pattern": "nested_multi_run_libraries",
+      "role": "technical_library_id",
+      "evidence_quote": "Column 'library_id' identifies the unique cDNA library/biological sample and 'run_id' identifies each sequencing lane run; technical runs of the same library must be summed before DE testing.",
+      "source_case": "S_TECH_09"
+    },
+    {
+      "column": "biological_unit",
+      "pattern": "nested_multi_run_libraries",
+      "role": "technical_library_id",
+      "evidence_quote": "Six independent cDNA libraries (3 control, 3 treated) were each sequenced across two Illumina lanes",
+      "source_case": "S_TECH_09"
+    }
+  ],
+  "elapsed_script_sec": 1274.2
+}

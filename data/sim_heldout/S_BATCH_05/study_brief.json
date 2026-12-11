@@ -1,0 +1,11 @@
+{
+  "case_id": "S_BATCH_05",
+  "study_description": "Eight independent biological replicates processed across two library preparation batches recorded in column 'seq_center'; both control and treated replicates are balanced across batches.",
+  "target_comparison": {
+    "variable": "condition",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}

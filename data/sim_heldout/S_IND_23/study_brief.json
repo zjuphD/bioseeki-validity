@@ -1,0 +1,11 @@
+{
+  "case_id": "S_IND_23",
+  "study_description": "Independent biological replicates from 8 distinct cultures (4 control, 4 treated) prepared in a single batch; column 'drug_status' denotes treatment condition.",
+  "target_comparison": {
+    "variable": "drug_status",
+    "numerator": "treated",
+    "denominator": "control",
+    "species": "Homo sapiens",
+    "reference": "Ensembl_GRCh38_unversioned"
+  }
+}
