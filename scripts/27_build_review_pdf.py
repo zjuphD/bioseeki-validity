@@ -653,7 +653,13 @@ table.table-t5 tbody tr:last-child {
 
 def build_supplementary():
     md_text = SUPP_MD_PATH.read_text(encoding="utf-8")
-    body_md = re.sub(r"^# Supplementary Materials\s*\n+", "", md_text, count=1)
+    body_md = re.sub(
+        r"^# Supplementary Materials\s*\n+\*\*Manuscript:\*\*.*?\*\*Code & Data Repository:\*\*[^\n]*\n+",
+        "",
+        md_text,
+        count=1,
+        flags=re.S,
+    )
     body_md = re.sub(r"(:)\n([-*] |\d+\. )", r"\1\n\n\2", body_md)
 
     proc = subprocess.run(
@@ -669,9 +675,9 @@ def build_supplementary():
         check=True,
     )
     body_html = proc.stdout
-    body_html = re.sub(r"<table>", '<table class="table-compact allow-wrap">', body_html)
+    body_html = re.sub(r"<colgroup>.*?</colgroup>", "", body_html, flags=re.S)
+    body_html = re.sub(r"<table\b[^>]*>", '<table class="table-compact allow-wrap">', body_html)
     # Keep short sub-sections (S2B, S3B, S5B, Table S6, S7A) intact so single trailing rows are never orphaned across page breaks
-    # Note: Pandoc may emit a newline between <h3 and id="..."
     for hid in ("s2b.", "s3b.", "s5b.", "table-s6.", "s7a."):
         body_html = re.sub(
             rf'(<h[23]\s+id="{re.escape(hid)}[^"]*">.*?</table>)',
@@ -683,9 +689,97 @@ def build_supplementary():
     body_html = re.sub(r"<hr\s*/>\s*(?=<h2)", "", body_html)
 
     css = make_css(
-        "BioSeeki · Supplementary Materials (Tables S1–S8)",
-        "Revised Supplement (v3)",
+        "BioSeeki — Supplementary Materials",
+        "",
     )
+    supp_minimalist_css = """
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+  @top-left { content: none; border: none; }
+  @top-center { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-center {
+    content: "S" counter(page);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #4b5563;
+  }
+}
+body {
+  font-family: "Times New Roman", "STIXGeneral", "Liberation Serif", serif;
+  font-size: 9.6pt;
+  line-height: 1.42;
+  color: #111827;
+}
+.title-banner {
+  border-top: none;
+  border-bottom: 0.6pt solid #d1d5db;
+  padding: 0 0 8pt 0;
+  margin-bottom: 10pt;
+}
+h1.paper-title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 14.0pt;
+  line-height: 1.24;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 6pt 0;
+}
+.biorxiv-authors {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.4pt;
+  color: #111827;
+  margin: 0 0 3pt 0;
+}
+.biorxiv-affil {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.6pt;
+  color: #374151;
+  margin: 0 0 2pt 0;
+}
+.biorxiv-corr {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.3pt;
+  color: #4b5563;
+  margin: 2pt 0 0 0;
+}
+h2 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.8pt;
+  font-weight: 700;
+  color: #111827;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 12pt 0 4.5pt 0;
+}
+h3 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #111827;
+  margin: 8.5pt 0 3pt 0;
+}
+code {
+  font-family: "Menlo", "SF Mono", "Courier New", monospace;
+  font-size: 8.0pt;
+  background: transparent;
+  color: #111827;
+  padding: 0;
+  border-radius: 0;
+}
+table {
+  border-top: 1.2pt solid #111827;
+  border-bottom: 1.2pt solid #111827;
+}
+th {
+  background: #ffffff;
+  color: #111827;
+  border-bottom: 0.75pt solid #111827;
+}
+tbody tr:nth-child(even) { background: #ffffff; }
+td { border-bottom: 0.35pt solid #e5e7eb; }
+"""
     full_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -693,13 +787,15 @@ def build_supplementary():
 <title>Supplementary Materials — BioSeeki</title>
 <style>
 {css}
+{supp_minimalist_css}
 </style>
 </head>
 <body>
 <div class="title-banner">
-  <div class="journal-tag">Supplementary Materials · Tables S1–S8 (v3)</div>
-  <h1 class="paper-title">Supplementary Materials for: BioSeeki — Validity-Aware Compilation and Oracle-Free Verification of Bioinformatics Workflows</h1>
-  <p class="meta-line"><strong>Chen Li</strong> (College of Animal Sciences, Zhejiang University) &nbsp;|&nbsp; December 2026 &nbsp;|&nbsp; <code>https://github.com/zjuphD/bioseeki-validity</code></p>
+  <h1 class="paper-title">Supplementary Materials: BioSeeki — Validity-Aware Compilation and Oracle-Free Verification of Bioinformatics Workflows</h1>
+  <p class="biorxiv-authors"><strong>Chen Li</strong><sup>1,*</sup></p>
+  <p class="biorxiv-affil"><sup>1</sup>College of Animal Sciences, Zhejiang University, Hangzhou, China</p>
+  <p class="biorxiv-corr"><sup>*</sup>Correspondence: lichenphd@zju.edu.cn &nbsp;&middot;&nbsp; Code &amp; Data: https://github.com/zjuphD/bioseeki-validity</p>
 </div>
 {body_html}
 </body>
